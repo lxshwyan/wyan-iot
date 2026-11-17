@@ -1,0 +1,11 @@
+{
+  "name": "jwt-decode",
+  "version": "4.0.0",
+  "license": "MIT",
+  "author": "Jose F. Romaniello <jfromaniello@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/auth0/jwt-decode"
+  },
+  "homepage": "https://github.com/auth0/jwt-decode#readme"
+}

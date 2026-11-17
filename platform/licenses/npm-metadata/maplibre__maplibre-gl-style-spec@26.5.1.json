@@ -1,0 +1,11 @@
+{
+  "name": "@maplibre/maplibre-gl-style-spec",
+  "version": "26.5.1",
+  "license": "ISC",
+  "author": "MapLibre",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maplibre/maplibre-style-spec"
+  },
+  "homepage": "https://maplibre.org/maplibre-style-spec/"
+}

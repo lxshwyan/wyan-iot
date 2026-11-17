@@ -1,0 +1,9 @@
+.multi-series-trend { min-width: 0; }
+.multi-series-trend svg { display: block; width: 100%; max-height: 25rem; color: var(--color-text-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.multi-series-trend svg text { fill: currentColor; }
+.multi-series-trend__legend, .multi-series-trend__values { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .8125rem; padding: .5rem 0; }
+.multi-series-trend__legend button { display: inline-flex; align-items: center; gap: .4rem; border: 0; border-radius: 4px; background: transparent; padding: .35rem; cursor: pointer; }
+.multi-series-trend__legend button[aria-pressed='false'] { text-decoration: line-through; color: var(--color-text-muted); }
+.multi-series-trend__legend i { width: 1rem; height: 3px; background: currentColor; }
+.series-color-0 { color: #2969cf; } .series-color-1 { color: #7857c8; } .series-color-2 { color: #178175; } .series-color-3 { color: #b7651d; } .series-color-4 { color: #bf477f; } .series-color-5 { color: #56702f; }
+[data-theme='dark'] .series-color-0 { color: #83b6ff; } [data-theme='dark'] .series-color-1 { color: #bea2ff; } [data-theme='dark'] .series-color-2 { color: #6bd0bf; } [data-theme='dark'] .series-color-3 { color: #e9ae6e; } [data-theme='dark'] .series-color-4 { color: #f19fc3; } [data-theme='dark'] .series-color-5 { color: #b1cf83; }

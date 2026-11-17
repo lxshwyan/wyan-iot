@@ -1,0 +1,10 @@
+{
+  "name": "url-parse",
+  "version": "1.5.10",
+  "license": "MIT",
+  "author": "Arnout Kazemier",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unshiftio/url-parse.git"
+  }
+}

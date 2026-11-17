@@ -1,0 +1,11 @@
+{
+  "name": "requires-port",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Arnout Kazemier",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unshiftio/requires-port"
+  },
+  "homepage": "https://github.com/unshiftio/requires-port"
+}

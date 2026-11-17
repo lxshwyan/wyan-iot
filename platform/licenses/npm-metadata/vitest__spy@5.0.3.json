@@ -1,0 +1,11 @@
+{
+  "name": "@vitest/spy",
+  "version": "5.0.3",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vitest-dev/vitest.git",
+    "directory": "packages/spy"
+  },
+  "homepage": "https://vitest.dev/api/mock"
+}

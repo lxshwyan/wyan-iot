@@ -1,0 +1,11 @@
+{
+  "name": "validator",
+  "version": "13.15.35",
+  "license": "MIT",
+  "author": "Chris O'Hara <cohara87@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/validatorjs/validator.js.git"
+  },
+  "homepage": "https://github.com/validatorjs/validator.js"
+}

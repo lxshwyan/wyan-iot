@@ -1,0 +1,87 @@
+services:
+  modbus-simulator:
+    image: iot-platform-api:dev
+    restart: unless-stopped
+    init: true
+    command:
+      - /app/modbus-simulator/IoTPlatform.ModbusSimulator.dll
+      - serve
+      - --host
+      - 0.0.0.0
+      - --port
+      - "1502"
+      - --devices
+      - "${IOT_MODBUS_DEVICE_COUNT:-100}"
+      - --first-unit-id
+      - "${IOT_MODBUS_FIRST_UNIT_ID:-1}"
+    ports:
+      - target: 1502
+        published: ${IOT_MODBUS_PORT:-1502}
+        host_ip: 127.0.0.1
+        protocol: tcp
+    networks: [platform]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  modbus-provision:
+    profiles: [tools]
+    image: iot-platform-api:dev
+    restart: "no"
+    init: true
+    command:
+      - /app/modbus-simulator/IoTPlatform.ModbusSimulator.dll
+      - provision
+      - --api-url
+      - http://api:8080
+      - --device-host
+      - modbus-simulator
+      - --device-port
+      - "1502"
+      - --devices
+      - "${IOT_MODBUS_DEVICE_COUNT:-100}"
+      - --first-unit-id
+      - "${IOT_MODBUS_FIRST_UNIT_ID:-1}"
+    environment:
+      IOT_TENANT_ID: ${IOT_TENANT_ID:-}
+    depends_on:
+      api:
+        condition: service_started
+      gateway:
+        condition: service_started
+      modbus-simulator:
+        condition: service_started
+    networks: [platform]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  modbus-verify:
+    profiles: [tools]
+    image: iot-platform-api:dev
+    restart: "no"
+    init: true
+    command:
+      - /app/modbus-simulator/IoTPlatform.ModbusSimulator.dll
+      - verify
+      - --host
+      - modbus-simulator
+      - --port
+      - "1502"
+      - --devices
+      - "${IOT_MODBUS_DEVICE_COUNT:-100}"
+      - --first-unit-id
+      - "${IOT_MODBUS_FIRST_UNIT_ID:-1}"
+    depends_on:
+      modbus-simulator:
+        condition: service_started
+    networks: [platform]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]

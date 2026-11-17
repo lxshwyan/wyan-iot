@@ -1,0 +1,10 @@
+{
+  "name": "maplibre-gl",
+  "version": "6.16.0",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maplibre/maplibre-gl-js"
+  },
+  "homepage": "https://maplibre.org/"
+}

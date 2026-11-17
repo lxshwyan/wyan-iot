@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="MQTTnet" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Contracts/IoTPlatform.BuildingBlocks.Contracts.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Domain/IoTPlatform.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Telemetry/IoTPlatform.Modules.Telemetry.csproj" />
+  </ItemGroup>
+</Project>

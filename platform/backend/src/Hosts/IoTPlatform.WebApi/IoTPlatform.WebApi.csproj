@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <ItemGroup>
+    <InternalsVisibleTo Include="IoTPlatform.WebApi.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.StackExchangeRedis" />
+    <PackageReference Include="MailKit" />
+    <PackageReference Include="MQTTnet" />
+    <PackageReference Include="StackExchange.Redis" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.InMemory/IoTPlatform.Adapters.InMemory.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.Identity/IoTPlatform.Adapters.Identity.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.PostgreSql/IoTPlatform.Adapters.PostgreSql.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.Simulator/IoTPlatform.Adapters.Simulator.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Application/IoTPlatform.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Contracts/IoTPlatform.BuildingBlocks.Contracts.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Domain/IoTPlatform.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Observability/IoTPlatform.BuildingBlocks.Observability.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Devices/IoTPlatform.Modules.Devices.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Audit/IoTPlatform.Modules.Audit.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Products/IoTPlatform.Modules.Products.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Tenancy/IoTPlatform.Modules.Tenancy.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Telemetry/IoTPlatform.Modules.Telemetry.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Commands/IoTPlatform.Modules.Commands.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Rules/IoTPlatform.Modules.Rules.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Integrations/IoTPlatform.Modules.Integrations.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Fleet/IoTPlatform.Modules.Fleet.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Maintenance/IoTPlatform.Modules.Maintenance.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Solutions/IoTPlatform.Modules.Solutions.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Assets/IoTPlatform.Modules.Assets.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Diagnostics/IoTPlatform.Modules.Diagnostics.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Video/IoTPlatform.Modules.Video.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Operations/IoTPlatform.Modules.Operations.csproj" />
+  </ItemGroup>
+</Project>

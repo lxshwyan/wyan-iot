@@ -1,0 +1,11 @@
+{
+  "name": "@types/sortablejs",
+  "version": "1.15.9",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DefinitelyTyped/DefinitelyTyped.git",
+    "directory": "types/sortablejs"
+  },
+  "homepage": "https://github.com/DefinitelyTyped/DefinitelyTyped/tree/master/types/sortablejs"
+}

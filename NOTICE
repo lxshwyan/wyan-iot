@@ -1,0 +1,9 @@
+微言物联网平台 / Wyan IoT Platform
+Copyright (c) WyanHub contributors
+
+Project source is provided under the Apache License, Version 2.0.
+Third-party packages, notices and license texts retain their original terms.
+See THIRD_PARTY_NOTICES.md and platform/licenses/inventory.json.
+
+This source snapshot does not include installed dependencies, production
+configuration, device data, or the original repository's Git history.

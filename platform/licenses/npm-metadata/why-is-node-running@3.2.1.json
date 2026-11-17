@@ -1,0 +1,11 @@
+{
+  "name": "why-is-node-running",
+  "version": "3.2.1",
+  "license": "MIT",
+  "author": "Mathias Buus (@mafintosh)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mafintosh/why-is-node-running.git"
+  },
+  "homepage": "https://github.com/mafintosh/why-is-node-running"
+}

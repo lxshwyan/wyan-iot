@@ -1,0 +1,37 @@
+services:
+  api:
+    environment:
+      Workers__Enabled: "false"
+      ConnectionStrings__SignalRRedis: ${IOT_SIGNALR_REDIS:?请设置同机房 Redis 连接串}
+
+  workers:
+    image: iot-platform-api:dev
+    restart: unless-stopped
+    init: true
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      Workers__Enabled: "true"
+      Workers__CommandsEnabled: ${IOT_CENTRAL_COMMANDS_ENABLED:-true}
+      Persistence__Provider: PostgreSql
+      Persistence__CommandTimeoutSeconds: ${IOT_POSTGRES_COMMAND_TIMEOUT:-30}
+      ConnectionStrings__PlatformDatabase: Host=postgres;Port=5432;Database=${IOT_POSTGRES_DB:-iot_platform};Username=${IOT_POSTGRES_USER:-iot_platform};Password=${IOT_POSTGRES_PASSWORD:?请设置数据库密码};GSS Encryption Mode=Disable
+      ConnectionStrings__SignalRRedis: ${IOT_SIGNALR_REDIS:?请设置同机房 Redis 连接串}
+      DataProtection__KeysPath: /app/keys
+      Identity__Provider: Casdoor
+      Identity__Authority: ${IOT_CASDOOR_AUTHORITY:?请设置 Casdoor Authority}
+      Identity__Audience: ${IOT_CASDOOR_AUDIENCE:?请设置 Casdoor Audience}
+      Identity__RequireHttpsMetadata: ${IOT_CASDOOR_REQUIRE_HTTPS_METADATA:-true}
+      Identity__ConsoleScope: ${IOT_CASDOOR_CONSOLE_SCOPE:-openid profile email}
+      Identity__BootstrapPlatformAdministrators__0: ${IOT_BOOTSTRAP_PLATFORM_ADMIN:?请设置首个平台管理员 subject}
+      Observability__OtlpEndpoint: ${IOT_OTLP_ENDPOINT:-}
+    depends_on:
+      migration:
+        condition: service_completed_successfully
+    volumes:
+      - data-protection-keys:/app/keys
+    networks: [platform]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]

@@ -1,0 +1,8 @@
+{
+  "name": "@mapbox/vector-tile",
+  "version": "3.0.0",
+  "license": "BSD-3-Clause",
+  "repository": {
+    "url": "git+https://github.com/mapbox/vector-tile-js.git"
+  }
+}

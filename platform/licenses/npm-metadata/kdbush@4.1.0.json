@@ -1,0 +1,10 @@
+{
+  "name": "kdbush",
+  "version": "4.1.0",
+  "license": "ISC",
+  "author": "Vladimir Agafonkin",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/mourner/kdbush.git"
+  }
+}

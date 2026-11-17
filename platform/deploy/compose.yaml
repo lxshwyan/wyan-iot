@@ -1,0 +1,48 @@
+name: iot-platform-framework
+
+services:
+  api:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    image: iot-platform-api:dev
+    restart: unless-stopped
+    init: true
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    ports:
+      - target: 8080
+        published: ${IOT_API_PORT:-5080}
+        host_ip: 127.0.0.1
+        protocol: tcp
+    networks: [platform]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  console:
+    build:
+      context: ../frontend
+      dockerfile: Dockerfile
+    image: iot-platform-console:dev
+    restart: unless-stopped
+    init: true
+    depends_on:
+      - api
+    ports:
+      - target: 8080
+        published: ${IOT_CONSOLE_PORT:-5180}
+        host_ip: 127.0.0.1
+        protocol: tcp
+    networks: [platform]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=32m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+networks:
+  platform:
+    driver: bridge

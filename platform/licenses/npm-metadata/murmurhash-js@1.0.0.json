@@ -1,0 +1,10 @@
+{
+  "name": "murmurhash-js",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "Gary Court",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/mikolalysenko/murmurhash-js.git"
+  }
+}

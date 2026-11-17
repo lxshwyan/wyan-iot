@@ -1,0 +1,11 @@
+{
+  "name": "universalify",
+  "version": "0.2.0",
+  "license": "MIT",
+  "author": "Ryan Zimmerman <opensrc@ryanzim.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RyanZim/universalify.git"
+  },
+  "homepage": "https://github.com/RyanZim/universalify#readme"
+}

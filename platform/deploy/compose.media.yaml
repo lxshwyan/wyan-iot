@@ -1,0 +1,59 @@
+services:
+  media:
+    image: bluenviron/mediamtx:1.21.2@sha256:c7540465f868a02652118bea5a0daab12a29ac0f6cb8485abd535939ecddf886
+    restart: unless-stopped
+    init: true
+    environment:
+      MTX_WEBRTCADDITIONALHOSTS: ${IOT_MEDIA_WEBRTC_HOSTS:-127.0.0.1}
+    volumes:
+      - ./media/mediamtx.yml:/mediamtx.yml:ro
+      - media-recordings:/recordings
+    ports:
+      - target: 8554
+        published: ${IOT_MEDIA_RTSP_PORT:-8554}
+        host_ip: 127.0.0.1
+        protocol: tcp
+      - target: 8888
+        published: ${IOT_MEDIA_HLS_PORT:-8888}
+        host_ip: 127.0.0.1
+        protocol: tcp
+      - target: 8889
+        published: ${IOT_MEDIA_WEBRTC_HTTP_PORT:-8889}
+        host_ip: 127.0.0.1
+        protocol: tcp
+      - target: 8189
+        published: ${IOT_MEDIA_WEBRTC_UDP_PORT:-8189}
+        host_ip: 127.0.0.1
+        protocol: udp
+      - target: 9996
+        published: ${IOT_MEDIA_PLAYBACK_PORT:-9996}
+        host_ip: 127.0.0.1
+        protocol: tcp
+    networks: [platform]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  api:
+    environment:
+      Video__Nodes__0__Id: media-01
+      Video__Nodes__0__Name: ${IOT_MEDIA_NODE_NAME:-默认媒体节点}
+      Video__Nodes__0__ManagementBaseUri: http://media:9997/
+      Video__Nodes__0__PlaybackBaseUri: http://media:9996/
+      Video__Nodes__0__PublicHlsBaseUri: ${IOT_MEDIA_PUBLIC_HLS_BASE_URI:-http://127.0.0.1:5180/media/hls/}
+      Video__Nodes__0__PublicWebRtcBaseUri: ${IOT_MEDIA_PUBLIC_WEBRTC_BASE_URI:-http://127.0.0.1:5180/media/webrtc/}
+      Video__Nodes__0__PublicPlaybackBaseUri: ${IOT_MEDIA_PUBLIC_PLAYBACK_BASE_URI:-http://127.0.0.1:5180/media/playback/}
+      Video__Nodes__0__ApiToken: ${IOT_MEDIA_NODE_API_TOKEN:?请设置媒体节点 API 令牌，至少 24 个字符}
+      Video__Nodes__0__Enabled: "true"
+      Video__Nodes__0__Capabilities__0: rtsp-pull
+      Video__Nodes__0__Capabilities__1: hls
+      Video__Nodes__0__Capabilities__2: webrtc
+      Video__Nodes__0__Capabilities__3: recording
+    depends_on:
+      media:
+        condition: service_started
+
+volumes:
+  media-recordings:

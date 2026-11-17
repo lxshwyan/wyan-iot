@@ -1,0 +1,11 @@
+{
+  "name": "@mapbox/point-geometry",
+  "version": "1.1.0",
+  "license": "ISC",
+  "author": "Tom MacWright",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:mapbox/point-geometry.git"
+  },
+  "homepage": "https://github.com/mapbox/point-geometry"
+}

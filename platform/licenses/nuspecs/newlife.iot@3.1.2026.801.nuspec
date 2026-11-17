@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>NewLife.IoT</id>
+    <version>3.1.2026.801</version>
+    <authors>新生命开发团队</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <icon>leaf.png</icon>
+    <readme>Readme.MD</readme>
+    <projectUrl>https://newlifex.com/iot</projectUrl>
+    <description>IoT Standard Library — defines unified communication protocol contracts for IoT platforms and hardware drivers. No concrete protocol implementations. Async-first IDriver with structured results: ReadResult (Quality/Timestamp), WriteResult (zero-allocation struct), ControlResult. ThingSpec thing model for properties/events/services. ITransport unifies serial/TCP/UDP/HTTP transport.  |  IoT标准库，为物联网平台与硬件驱动定义统一通信协议契约，不含具体协议实现。异步优先IDriver配合结构化结果。ThingSpec物模型。ITransport统一传输层。</description>
+    <releaseNotes>v3.1 — Async interface for IModbus/IRelayController/IDevice with CancellationToken &amp; async report; new DriverCodec shared codec (HEX/ASCII/UTF8/Json); zero-allocation hot paths in DataHelper/TypeHelper; serial/network driver concurrency &amp; timeout fixes; 130+ new tests, 372 all pass.  v3.1 — IModbus/IRelayController/IDevice接口异步化，支持取消令牌与异步上报；新增DriverCodec共享编解码助手；采集热点路径零分配化；修复串口/网络驱动并发安全与超时缺陷；新增130+单元测试全部通过。</releaseNotes>
+    <copyright>©2002-2026 新生命开发团队</copyright>
+    <tags>IoT Internet of Things IDriver DriverBase ThingSpec DataQuality Modbus Siemens OPC-UA Edge Computing Industrial Automation Protocol Async NewLife 物联网 物模型 边缘计算 工业自动化 协议 异步 新生命团队 NewLife.IoT</tags>
+    <repository type="git" url="https://github.com/NewLifeX/NewLife.IoT" branch="refs/heads/master" commit="c26025668925d47ce934d90680684a3b5db18227" />
+    <dependencies>
+      <group targetFramework="net10.0">
+        <dependency id="NewLife.Core" version="11.18.2026.801" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.5">
+        <dependency id="NewLife.Core" version="11.18.2026.801" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.6.1">
+        <dependency id="NewLife.Core" version="11.18.2026.801" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETFramework4.6.2">
+        <dependency id="NewLife.Core" version="11.18.2026.801" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net6.0">
+        <dependency id="NewLife.Core" version="11.18.2026.801" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net7.0">
+        <dependency id="NewLife.Core" version="11.18.2026.801" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net8.0">
+        <dependency id="NewLife.Core" version="11.18.2026.801" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net9.0">
+        <dependency id="NewLife.Core" version="11.18.2026.801" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="NewLife.Core" version="11.18.2026.801" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.1">
+        <dependency id="NewLife.Core" version="11.18.2026.801" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+</package>

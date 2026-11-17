@@ -1,0 +1,4 @@
+.calculated-points-panel, .calculation-form, .calculation-inputs { display: grid; gap: 16px; min-width: 0; }
+.calculation-input { display: grid; grid-template-columns: auto 1fr 1fr auto; gap: 12px; align-items: end; }
+.calculation-input > span { align-self: center; color: var(--color-text-muted); font-size: 13px; }
+@media (max-width: 700px) { .calculation-input { grid-template-columns: 1fr; } }

@@ -1,0 +1,15 @@
+{
+  "name": "tough-cookie",
+  "version": "4.1.4",
+  "license": "BSD-3-Clause",
+  "author": {
+    "name": "Jeremy Stashewsky",
+    "email": "jstash@gmail.com",
+    "website": "https://github.com/stash"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/salesforce/tough-cookie.git"
+  },
+  "homepage": "https://github.com/salesforce/tough-cookie"
+}

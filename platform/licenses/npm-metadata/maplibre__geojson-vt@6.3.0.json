@@ -1,0 +1,10 @@
+{
+  "name": "@maplibre/geojson-vt",
+  "version": "6.3.0",
+  "license": "ISC",
+  "author": "Vladimir Agafonkin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maplibre/geojson-vt"
+  }
+}

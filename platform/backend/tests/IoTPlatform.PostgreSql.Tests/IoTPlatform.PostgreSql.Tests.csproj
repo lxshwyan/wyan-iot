@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.PostgreSql/IoTPlatform.Adapters.PostgreSql.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/IoTPlatform.BuildingBlocks.Domain/IoTPlatform.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Devices/IoTPlatform.Modules.Devices.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Products/IoTPlatform.Modules.Products.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Assets/IoTPlatform.Modules.Assets.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Diagnostics/IoTPlatform.Modules.Diagnostics.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Video/IoTPlatform.Modules.Video.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Operations/IoTPlatform.Modules.Operations.csproj" />
+  </ItemGroup>
+</Project>

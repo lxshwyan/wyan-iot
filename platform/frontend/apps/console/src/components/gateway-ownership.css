@@ -1,0 +1,6 @@
+.gateway-owner-controls { display: grid; grid-template-columns: minmax(14rem, 1fr) auto; align-items: end; gap: var(--space-4); }
+.gateway-owner-controls .table-actions { min-height: 2.5rem; align-items: center; flex-wrap: wrap; }
+.gateway-owner-facts { display: flex; flex-wrap: wrap; gap: var(--space-4) var(--space-6); margin: var(--space-4) 0 0; padding-top: var(--space-3); border-top: 1px solid var(--color-border); }
+.gateway-owner-facts dt { margin-bottom: var(--space-1); color: var(--color-text-secondary); font-size: .8125rem; }
+.gateway-owner-facts dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+@media (max-width: 680px) { .gateway-owner-controls { grid-template-columns: minmax(0, 1fr); } }

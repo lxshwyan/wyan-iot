@@ -1,0 +1,10 @@
+{
+  "name": "@iot-platform/realtime",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "@microsoft/signalr": "10.0.11"
+  }
+}

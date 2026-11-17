@@ -1,0 +1,11 @@
+{
+  "name": "chai",
+  "version": "6.3.0",
+  "license": "MIT",
+  "author": "Jake Luer <jake@alogicalparadox.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chaijs/chai"
+  },
+  "homepage": "http://chaijs.com"
+}

@@ -1,0 +1,10 @@
+{
+  "name": "classnames",
+  "version": "2.5.1",
+  "license": "MIT",
+  "author": "Jed Watson",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JedWatson/classnames.git"
+  }
+}

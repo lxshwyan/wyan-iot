@@ -1,0 +1,95 @@
+/* Surface hierarchy: blue-violet actions, distinct functional accents, restrained body text. */
+[data-accent='blue'] { --section-accent: var(--color-accent-blue); --section-tint: var(--color-accent-blue-soft); }
+[data-accent='teal'] { --section-accent: var(--color-accent-teal); --section-tint: var(--color-accent-teal-soft); }
+[data-accent='violet'] { --section-accent: var(--color-accent-violet); --section-tint: var(--color-accent-violet-soft); }
+[data-accent='amber'] { --section-accent: var(--color-accent-amber); --section-tint: var(--color-accent-amber-soft); }
+[data-accent='slate'] { --section-accent: var(--color-accent-slate); --section-tint: var(--color-accent-slate-soft); }
+.app-shell__nav-group-icon, .app-shell__nav-icon { color: var(--section-accent, var(--color-text-muted)); }
+.app-shell__nav-item[data-active='true'] .app-shell__nav-icon { color: var(--color-brand); }
+.app-shell__nav-group-title { font-size: .875rem; }
+.ui-card { border-radius: .625rem; padding: 1.25rem; background: var(--color-surface); }
+.ui-card__header { align-items: center; margin: 0 0 1.15rem; gap: 1rem; }
+.ui-card__heading { display: flex; min-width: 0; align-items: center; gap: .6rem; }
+.ui-card__heading > div { min-width: 0; }
+.ui-card__heading-icon { display: grid; place-items: center; color: var(--section-accent, var(--color-brand)); }
+.ui-card__heading-icon svg { width: 1.15rem; height: 1.15rem; stroke-width: 1.8; }
+.ui-card__header h2 { color: var(--color-text); font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.ui-card__header p { margin-top: .3rem; color: var(--color-text-muted); font-size: .8125rem; line-height: 1.65; }
+.ui-card__actions { flex-shrink: 0; font-size: .8125rem; }
+.ui-card__actions a { display: inline-flex; align-items: center; gap: .2rem; color: var(--color-brand-strong); text-decoration: none; }
+.ui-card__actions a svg { width: .9rem; height: .9rem; }
+.page-header { margin-bottom: 1.25rem; padding-bottom: 1rem; border-bottom-color: var(--color-border); }
+.page-header h1 { font-weight: 500; line-height: 1.5; letter-spacing: 0; }
+.table-toolbar { margin-bottom: .85rem; }
+.data-table-wrap { border-radius: .4rem; }
+.data-table th { padding: .85rem 1rem; color: var(--color-table-head-text); background: var(--color-table-head); font-size: .875rem; font-weight: 500; }
+.data-table td { padding: .85rem 1rem; }
+.data-table tbody tr:hover { background: color-mix(in srgb, var(--color-brand-soft) 45%, var(--color-surface)); }
+.data-table__action-heading { background: var(--color-table-head); }
+.data-table-region[data-header-style='accent'] .data-table th { color: #fff; background: var(--color-table-head-accent); border-color: color-mix(in srgb, var(--color-table-head-accent) 70%, white); font-weight: 400; }
+.data-table-region[data-header-style='accent'] .data-table th:not(:last-child) { border-right-color: transparent; }
+.data-table-region[data-header-style='accent'] .data-table td:not(:last-child) { border-right-color: transparent; }
+.data-table-region[data-header-style='accent'] .data-table { min-width: 38rem; }
+.data-table .resource-cell { gap: .3rem; line-height: 1.55; }
+.data-table .resource-cell small, .table-subline, .device-scope-picker__device small { font-size: .8125rem; line-height: 1.65; color: var(--color-text-muted); }
+.data-table__empty .empty-state { min-height: 13rem; border: 0; background: transparent; }
+.empty-state { gap: .7rem; padding: 1.5rem; }
+.ui-card > div > .empty-state { border: 0; background: transparent; min-height: 12rem; }
+.empty-state svg { color: var(--color-accent-slate); width: 2rem; height: 2rem; stroke-width: 1.5; }
+.empty-state strong { font-size: .875rem; font-weight: 400; color: var(--color-text-muted); }
+.empty-state--danger svg { color: var(--color-danger); }
+.metric-card { min-height: 8.75rem; display: flex; align-items: center; padding: 1.25rem 1.4rem; border: 0; box-shadow: var(--shadow-card); }
+.metric-card > div { width: 100%; }
+.metric-card__content { display: flex; align-items: center; gap: 1.1rem; min-width: 0; }
+.metric-card__copy { min-width: 0; }
+.metric-card__top { line-height: 1.5; color: var(--color-text-muted); }
+.metric-card__icon { flex-shrink: 0; width: 3.25rem; height: 3.25rem; color: var(--section-accent, var(--color-brand)); }
+.metric-card__icon svg { width: 3rem; height: 3rem; stroke-width: 1.7; }
+.metric-card__value { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; margin-top: .35rem; color: var(--color-text); font-size: 1.875rem; font-weight: 500; line-height: 1.25; overflow-wrap: anywhere; }
+.metric-card__value small { font-size: .875rem; font-weight: 400; color: var(--color-text-muted); }
+.metric-card p { margin-top: .35rem; font-size: .8125rem; line-height: 1.5; }
+.metric-card p a { color: var(--color-brand-strong); text-decoration: none; }
+.metric-card p a:hover { text-decoration: underline; }
+.configurable-dashboard { gap: 1rem; }
+.configurable-dashboard .metric-card { height: 100%; }
+.access-guide__steps { counter-reset: access-step; display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.access-guide__step { counter-increment: access-step; display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); align-items: start; gap: .3rem .65rem; padding: 1rem .8rem; border-radius: .5rem; color: var(--color-text); text-decoration: none; }
+.access-guide__step:hover { background: var(--color-brand-soft); }
+.access-guide__steps li:first-child .access-guide__step { background: color-mix(in srgb, var(--color-brand-soft) 60%, var(--color-surface)); }
+.access-guide__number { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border-radius: 50%; color: var(--color-on-brand); background: var(--color-brand); font-size: .8125rem; }
+.access-guide__number::before { content: counter(access-step); }
+.access-guide__copy { display: grid; gap: .5rem; }
+.access-guide__copy strong { line-height: 1.6; font-size: .9375rem; font-weight: 500; }
+.access-guide__copy small { color: var(--color-text-muted); font-size: .8125rem; line-height: 1.65; }
+.access-guide__action { grid-column: 2; display: inline-flex; align-items: center; gap: .25rem; color: var(--color-brand-strong); font-size: .8125rem; margin-top: .2rem; }
+.access-guide__action svg { width: .85rem; height: .85rem; }
+.recent-telemetry .data-table td, .recent-telemetry .data-table th { padding: .8rem .85rem; }
+.recent-telemetry .data-table td { font-size: .875rem; }
+.telemetry-reading { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .35rem; }
+.telemetry-reading strong { font-size: .9375rem; font-weight: 500; color: var(--color-text); font-variant-numeric: tabular-nums; }
+.telemetry-reading small { font-size: .8125rem; color: var(--color-text-muted); }
+.telemetry-reading .ui-status { margin-top: .2rem; font-size: .8125rem; }
+.section-footnote { padding-top: .8rem; color: var(--color-text-muted); font-size: .8125rem; line-height: 1.6; }
+.compact-list > div { gap: .75rem; padding-block: .85rem; }
+.compact-list strong { font-size: .875rem; font-weight: 500; }
+.compact-list small { margin-top: .35rem; line-height: 1.6; }
+.visualization-tile .metric-card__content { display: block; }
+.visualization-tile .metric-card__icon { display: none; }
+@media (max-width: 1200px) {
+  .configurable-dashboard__item:has(.access-guide), .configurable-dashboard__item:has(.recent-telemetry) { grid-column: 1 / -1 !important; }
+  .access-guide__steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .metric-card { padding: 1rem; }
+  .metric-card__content { gap: .7rem; }
+  .metric-card__icon { width: 2.5rem; height: 2.5rem; }
+  .metric-card__icon svg { width: 2.25rem; height: 2.25rem; }
+}
+@media (max-width: 760px) {
+  .metric-card { min-height: 7rem; padding: 1rem 1.2rem; }
+  .metric-card__icon { width: 2.75rem; height: 2.75rem; }
+  .metric-card__icon svg { width: 2.5rem; height: 2.5rem; }
+  .metric-card__value { font-size: 1.75rem; }
+  .ui-card { padding: 1rem; }
+  .ui-card__header { gap: .65rem; }
+  .access-guide__steps { grid-template-columns: minmax(0, 1fr); }
+  .recent-telemetry .ui-card__actions { gap: .3rem; }
+}

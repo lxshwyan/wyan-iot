@@ -1,0 +1,10 @@
+services:
+  api:
+    environment:
+      Identity__Provider: Casdoor
+      Identity__Authority: ${IOT_CASDOOR_AUTHORITY:?请设置 Casdoor 对外签发令牌所使用的 HTTPS 地址}
+      Identity__Audience: ${IOT_CASDOOR_AUDIENCE:?请设置 Casdoor 应用的 Client ID/Audience}
+      Identity__ApplicationName: ${IOT_CASDOOR_APPLICATION_NAME:-}
+      Identity__RequireHttpsMetadata: ${IOT_CASDOOR_REQUIRE_HTTPS_METADATA:-true}
+      Identity__ConsoleScope: ${IOT_CASDOOR_CONSOLE_SCOPE:-openid profile email}
+      Identity__BootstrapPlatformAdministrators__0: ${IOT_BOOTSTRAP_PLATFORM_ADMIN:?请设置首个平台管理员的 Casdoor subject}

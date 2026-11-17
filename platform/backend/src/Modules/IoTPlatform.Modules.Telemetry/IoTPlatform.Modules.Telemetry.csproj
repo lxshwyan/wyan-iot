@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Contracts/IoTPlatform.BuildingBlocks.Contracts.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Domain/IoTPlatform.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Application/IoTPlatform.BuildingBlocks.Application.csproj" />
+  </ItemGroup>
+</Project>

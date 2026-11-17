@@ -1,0 +1,26 @@
+import { useId, useState } from 'react';
+import { Card } from '@iot-platform/ui';
+import { EmptyState, formatDate } from './ProductUI';
+import './multi-series-trend.css';
+
+export interface ComparisonSample { time: string; value: number | null; minimum: number | null; maximum: number | null; count: number; quality: string; }
+export interface ComparisonSeries { deviceId: string; pointId: string; label: string; unit: string | null; samples: ComparisonSample[]; }
+export interface ComparisonResult { from: string; to: string; capturedAt: string; bucketSeconds: number; series: ComparisonSeries[]; }
+export function MultiSeriesTrend({ result }: { result: ComparisonResult }) {
+  const units = [...new Set(result.series.map(series => series.unit ?? '无单位'))];
+  return <div className="detail-stack">{units.map(unit => <SeriesPlot key={unit} unit={unit} result={result} series={result.series.filter(series => (series.unit ?? '无单位') === unit)} />)}{!units.length ? <EmptyState label="所选分组暂无匹配的设备点位" /> : null}</div>;
+}
+function SeriesPlot({ unit, result, series }: { unit: string; result: ComparisonResult; series: ComparisonSeries[] }) {
+  const id = useId(); const [hidden, setHidden] = useState<string[]>([]); const [hovered, setHovered] = useState<number | null>(null);
+  const visible = series.filter(item => !hidden.includes(`${item.deviceId}:${item.pointId}`));
+  const samples = visible.flatMap(item => item.samples.filter(sample => sample.value !== null && sample.quality === 'Good'));
+  const min = Math.min(...samples.map(sample => sample.value!)); const max = Math.max(...samples.map(sample => sample.value!));
+  const span = Math.max(max - min, Math.abs(max) * .05, 1); const low = min - span * .08; const high = max + span * .08;
+  const from = new Date(result.from).getTime(); const to = new Date(result.to).getTime(); const bucket = result.bucketSeconds * 1000;
+  const x = (time: number) => 68 + (time - from) / (to - from) * 800; const y = (value: number) => 225 - (value - low) / (high - low) * 195;
+  const number = (value: number) => new Intl.NumberFormat('zh-CN', { maximumFractionDigits: 3 }).format(value);
+  function paths(item: ComparisonSeries) { const segments: string[] = []; let path = ''; let previous = -Infinity; for (const sample of item.samples) { const time = new Date(sample.time).getTime(); if (sample.value === null || sample.quality !== 'Good' || time - previous > bucket * 1.5) { if (path) segments.push(path); path = ''; } if (sample.value !== null && sample.quality === 'Good') path += `${path ? ' L' : 'M'}${x(time).toFixed(2)},${y(sample.value).toFixed(2)}`; previous = time; } if (path) segments.push(path); return segments; }
+  return <Card title={`数值对比 · ${unit}`} className="multi-series-trend"><div className="multi-series-trend__legend">{series.map((item, index) => { const key = `${item.deviceId}:${item.pointId}`; return <button type="button" key={key} className={`series-color-${index % 6}`} aria-pressed={!hidden.includes(key)} onClick={() => setHidden(hidden.includes(key) ? hidden.filter(value => value !== key) : [...hidden, key])}><i />{item.label}</button>; })}</div>
+    {samples.length ? <><svg viewBox="0 0 900 270" role="img" aria-labelledby={id} onPointerMove={event => { const rect = event.currentTarget.getBoundingClientRect(); setHovered(from + Math.max(0, Math.min(1, ((event.clientX - rect.left) / rect.width * 900 - 68) / 800)) * (to - from)); }} onPointerLeave={() => setHovered(null)}><title id={id}>{unit}数值对比。仅显示正常质量数据；空缺时段断开。</title>{[0, 1, 2, 3, 4].map(tick => { const value = low + (high - low) * tick / 4; return <g key={tick}><line x1="68" x2="868" y1={y(value)} y2={y(value)} className="telemetry-trend__grid" /><text x="58" y={y(value) + 4} textAnchor="end">{number(value)}</text></g>; })}{series.map((item, index) => hidden.includes(`${item.deviceId}:${item.pointId}`) ? null : <g key={`${item.deviceId}:${item.pointId}`} className={`series-color-${index % 6}`}>{paths(item).map((path, segment) => <path key={segment} d={path} fill="none" stroke="currentColor" strokeWidth="2" />)}{item.samples.filter(sample => sample.value !== null && sample.quality === 'Good').filter((_, sampleIndex, all) => all.length === 1 || sampleIndex === 0 || sampleIndex === all.length - 1).map(sample => <circle key={sample.time} cx={x(new Date(sample.time).getTime())} cy={y(sample.value!)} r="2" fill="currentColor" />)}</g>)}{hovered !== null ? <line x1={x(hovered)} x2={x(hovered)} y1="25" y2="225" className="telemetry-trend__grid" /> : null}<text x="68" y="253">{formatDate(result.from)}</text><text x="868" y="253" textAnchor="end">{formatDate(result.to)}</text></svg>{hovered !== null ? <div className="multi-series-trend__values" role="status">{visible.map(item => { const nearest = item.samples.reduce<ComparisonSample | null>((best, sample) => !best || Math.abs(new Date(sample.time).getTime() - hovered) < Math.abs(new Date(best.time).getTime() - hovered) ? sample : best, null); return <span key={`${item.deviceId}:${item.pointId}`}>{item.label}：{nearest && Math.abs(new Date(nearest.time).getTime() - hovered) <= bucket && nearest.quality === 'Good' && nearest.value !== null ? `${number(nearest.value)} ${unit} · ${formatDate(nearest.time)}` : '此时段无有效样本'}</span>; })}</div> : null}</> : <EmptyState label={visible.length ? '此范围暂无正常质量的数值数据' : '点击图例选择曲线'} />}
+  </Card>;
+}

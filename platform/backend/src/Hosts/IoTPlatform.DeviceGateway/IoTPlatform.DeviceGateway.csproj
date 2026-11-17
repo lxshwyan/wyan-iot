@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.InMemory/IoTPlatform.Adapters.InMemory.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.NewLifeIoT/IoTPlatform.Adapters.NewLifeIoT.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.Mqtt/IoTPlatform.Adapters.Mqtt.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.ModbusTcp/IoTPlatform.Adapters.ModbusTcp.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.ModbusRtu/IoTPlatform.Adapters.ModbusRtu.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.OpcUa/IoTPlatform.Adapters.OpcUa.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.Bacnet/IoTPlatform.Adapters.Bacnet.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.S7/IoTPlatform.Adapters.S7.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.Snmp/IoTPlatform.Adapters.Snmp.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.Redfish/IoTPlatform.Adapters.Redfish.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.PostgreSql/IoTPlatform.Adapters.PostgreSql.csproj" />
+    <ProjectReference Include="../../Adapters/IoTPlatform.Adapters.Simulator/IoTPlatform.Adapters.Simulator.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Application/IoTPlatform.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Contracts/IoTPlatform.BuildingBlocks.Contracts.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.DriverRuntime/IoTPlatform.Modules.DriverRuntime.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Commands/IoTPlatform.Modules.Commands.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Devices/IoTPlatform.Modules.Devices.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Products/IoTPlatform.Modules.Products.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Tenancy/IoTPlatform.Modules.Tenancy.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Telemetry/IoTPlatform.Modules.Telemetry.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Diagnostics/IoTPlatform.Modules.Diagnostics.csproj" />
+  </ItemGroup>
+</Project>

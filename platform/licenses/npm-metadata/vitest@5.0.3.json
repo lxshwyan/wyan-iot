@@ -1,0 +1,12 @@
+{
+  "name": "vitest",
+  "version": "5.0.3",
+  "license": "MIT",
+  "author": "Anthony Fu <anthonyfu117@hotmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vitest-dev/vitest.git",
+    "directory": "packages/vitest"
+  },
+  "homepage": "https://vitest.dev"
+}

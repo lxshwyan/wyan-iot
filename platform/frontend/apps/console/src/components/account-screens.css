@@ -1,0 +1,27 @@
+.platform-mark { display: block; width: 2.5rem; height: 2.5rem; flex-shrink: 0; }
+.platform-brand { display: flex; align-items: center; gap: .75rem; min-width: 0; color: var(--color-text); }
+.platform-brand > span { font-size: 1.125rem; font-weight: 500; white-space: nowrap; }
+.account-screen { min-height: 100dvh; display: grid; place-items: center; padding: 2rem; background: var(--color-canvas); }
+.account-panel { display: grid; grid-template-columns: 1fr 1fr; width: min(58rem, 100%); min-height: 30rem; border: 1px solid var(--color-border); border-radius: .5rem; overflow: hidden; background: var(--color-surface); }
+.account-panel__identity { display: flex; flex-direction: column; padding: 2.5rem; background: var(--color-surface-subtle); border-right: 1px solid var(--color-border); }
+.account-panel__symbol { display: grid; place-items: center; flex: 1; padding: 3rem; }
+.account-panel__symbol .platform-mark { width: 11rem; height: 11rem; }
+.account-panel__form { display: flex; flex-direction: column; justify-content: center; align-items: stretch; gap: 1.5rem; padding: 3rem; }
+.account-panel__form h1 { margin: 0 0 .5rem; font-size: 1.5rem; font-weight: 500; line-height: 2rem; }
+.account-panel__form .ui-button { min-height: 2.75rem; justify-content: space-between; }
+.account-error { margin: 0; color: var(--color-danger); font-size: .875rem; line-height: 1.6; overflow-wrap: anywhere; }
+.account-status { display: flex; flex-direction: column; gap: 1.5rem; align-items: flex-start; width: min(32rem, 100%); padding: 2rem; border: 1px solid var(--color-border); border-radius: var(--radius-md); background: var(--color-surface); }
+.account-status h1 { margin: 0; font-size: 1.25rem; font-weight: 500; }
+.account-status p { margin: .75rem 0 0; color: var(--color-text-muted); font-size: .875rem; overflow-wrap: anywhere; }
+.account-progress { display: block; height: 2px; width: 8rem; margin-top: 1.25rem; background: var(--color-brand-soft); border-left: 3rem solid var(--color-brand); animation: account-loading 1s ease-in-out infinite alternate; }
+@keyframes account-loading { to { width: 12rem; } }
+@media (prefers-reduced-motion: reduce) { .account-progress { animation: none; } }
+@media (max-width: 760px) {
+  .account-screen { padding: 1rem; }
+  .account-panel { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .account-panel__identity { padding: 1.5rem; border-right: 0; border-bottom: 1px solid var(--color-border); }
+  .account-panel__symbol { padding: 2rem; }
+  .account-panel__symbol .platform-mark { width: 6rem; height: 6rem; }
+  .account-panel__form { padding: 1.5rem; }
+  .account-status { padding: 1.5rem; }
+}

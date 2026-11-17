@@ -1,0 +1,50 @@
+services:
+  gateway:
+    image: iot-platform-api:dev
+    restart: unless-stopped
+    init: true
+    command: ["/app/gateway/IoTPlatform.DeviceGateway.dll"]
+    environment:
+      Persistence__Provider: PostgreSql
+      ConnectionStrings__PlatformDatabase: Host=postgres;Port=5432;Database=${IOT_POSTGRES_DB:-iot_platform};Username=${IOT_POSTGRES_USER:-iot_platform};Password=${IOT_POSTGRES_PASSWORD:?请设置数据库密码};GSS Encryption Mode=Disable
+      Ingestion__Capacity: ${IOT_INGESTION_CAPACITY:-10000}
+      Ingestion__BatchSize: ${IOT_INGESTION_BATCH_SIZE:-500}
+      Mqtt__Enabled: ${IOT_MQTT_ENABLED:-false}
+      Mqtt__Host: ${IOT_MQTT_HOST:-}
+      Mqtt__Port: ${IOT_MQTT_PORT:-8883}
+      Mqtt__ClientId: ${IOT_MQTT_CLIENT_ID:-iot-platform-gateway}
+      Mqtt__Username: ${IOT_MQTT_USERNAME:-}
+      Mqtt__Password: ${IOT_MQTT_PASSWORD:-}
+      Mqtt__UseTls: ${IOT_MQTT_USE_TLS:-true}
+      Mqtt__TopicFilter: ${IOT_MQTT_TOPIC_FILTER:-iot/v1/+/+/messages}
+      Drivers__PluginDirectory: /app/drivers
+      Drivers__RequireChecksums: ${IOT_DRIVER_REQUIRE_CHECKSUMS:-true}
+      Drivers__EnableSimulator: "false"
+      Gateway__Id: ${IOT_GATEWAY_ID:-gateway-01}
+      Commands__Enabled: "true"
+      Edge__Enabled: "true"
+      Edge__StateDirectory: /app/edge
+      Edge__MaximumMessages: ${IOT_EDGE_MAXIMUM_MESSAGES:-50000}
+      Edge__MaximumPayloadBytes: ${IOT_EDGE_MAXIMUM_PAYLOAD_BYTES:-268435456}
+      Edge__RetentionHours: ${IOT_EDGE_RETENTION_HOURS:-72}
+      Edge__ConfigurationAgeHours: ${IOT_EDGE_CONFIGURATION_AGE_HOURS:-72}
+    volumes:
+      - gateway-edge:/app/edge
+      - ${IOT_DRIVER_DIRECTORY:-./drivers}:/app/drivers:ro
+    depends_on:
+      migration:
+        condition: service_completed_successfully
+    networks: [platform]
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+
+  api:
+    environment:
+      Workers__CommandsEnabled: "false"
+      Commands__Transport: Disabled
+
+volumes:
+  gateway-edge:

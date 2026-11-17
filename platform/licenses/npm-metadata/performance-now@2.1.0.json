@@ -1,0 +1,11 @@
+{
+  "name": "performance-now",
+  "version": "2.1.0",
+  "license": "MIT",
+  "author": "Braveg1rl <braveg1rl@outlook.com>",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/braveg1rl/performance-now.git"
+  },
+  "homepage": "https://github.com/braveg1rl/performance-now"
+}

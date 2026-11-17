@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.ModbusTcp/IoTPlatform.Adapters.ModbusTcp.csproj" />
+  </ItemGroup>
+</Project>

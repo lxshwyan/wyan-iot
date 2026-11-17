@@ -1,0 +1,11 @@
+{
+  "name": "tinyqueue",
+  "version": "3.0.0",
+  "license": "ISC",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mourner/tinyqueue.git"
+  },
+  "homepage": "https://github.com/mourner/tinyqueue"
+}

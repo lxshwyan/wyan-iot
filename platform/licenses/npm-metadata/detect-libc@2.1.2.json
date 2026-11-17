@@ -1,0 +1,10 @@
+{
+  "name": "detect-libc",
+  "version": "2.1.2",
+  "license": "Apache-2.0",
+  "author": "Lovell Fuller <npm@lovell.info>",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/lovell/detect-libc.git"
+  }
+}

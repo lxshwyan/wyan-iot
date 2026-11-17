@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="S7netplus" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Drivers/IoTPlatform.BuildingBlocks.Drivers.csproj" />
+  </ItemGroup>
+</Project>

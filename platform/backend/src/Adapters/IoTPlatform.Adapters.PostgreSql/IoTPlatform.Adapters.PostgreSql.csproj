@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="Npgsql" />
+    <PackageReference Include="SqlSugarCoreNoDrive" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Application/IoTPlatform.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Domain/IoTPlatform.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Devices/IoTPlatform.Modules.Devices.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Audit/IoTPlatform.Modules.Audit.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Products/IoTPlatform.Modules.Products.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Tenancy/IoTPlatform.Modules.Tenancy.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Telemetry/IoTPlatform.Modules.Telemetry.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Commands/IoTPlatform.Modules.Commands.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Rules/IoTPlatform.Modules.Rules.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Integrations/IoTPlatform.Modules.Integrations.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Fleet/IoTPlatform.Modules.Fleet.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Maintenance/IoTPlatform.Modules.Maintenance.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Solutions/IoTPlatform.Modules.Solutions.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Assets/IoTPlatform.Modules.Assets.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Diagnostics/IoTPlatform.Modules.Diagnostics.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Video/IoTPlatform.Modules.Video.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Operations/IoTPlatform.Modules.Operations.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.DriverRuntime/IoTPlatform.Modules.DriverRuntime.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Migrations/*.sql" />
+  </ItemGroup>
+</Project>

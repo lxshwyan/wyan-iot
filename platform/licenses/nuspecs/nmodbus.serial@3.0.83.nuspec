@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2013/05/nuspec.xsd">
+  <metadata>
+    <id>NModbus.Serial</id>
+    <version>3.0.83</version>
+    <authors>Dmitry Turin, Rich Quackenbush, Jesse Beard</authors>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/NModbus/NModbus</projectUrl>
+    <description>NModbus.Serial Class Library</description>
+    <repository type="git" commit="d96e7707a08cebe7f436087e7d575c930963d91a" />
+    <dependencies>
+      <group targetFramework=".NETFramework4.6">
+        <dependency id="NModbus" version="3.0.83" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework="net6.0">
+        <dependency id="NModbus" version="3.0.83" exclude="Build,Analyzers" />
+        <dependency id="System.IO.Ports" version="7.0.0" exclude="Build,Analyzers" />
+      </group>
+      <group targetFramework=".NETStandard2.0">
+        <dependency id="NModbus" version="3.0.83" exclude="Build,Analyzers" />
+        <dependency id="System.IO.Ports" version="7.0.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+    <frameworkAssemblies>
+      <frameworkAssembly assemblyName="Microsoft.CSharp" targetFramework=".NETFramework4.6" />
+      <frameworkAssembly assemblyName="System" targetFramework=".NETFramework4.6" />
+    </frameworkAssemblies>
+  </metadata>
+</package>

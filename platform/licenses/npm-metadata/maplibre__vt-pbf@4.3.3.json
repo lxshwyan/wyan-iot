@@ -1,0 +1,10 @@
+{
+  "name": "@maplibre/vt-pbf",
+  "version": "4.3.3",
+  "license": "MIT",
+  "author": "Anand Thakker <vestibule@anandthakker.net> (http://anandthakker.net/)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/maplibre/vt-pbf"
+  }
+}

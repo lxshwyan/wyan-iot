@@ -1,0 +1,10 @@
+{
+  "name": "hoist-non-react-statics",
+  "version": "3.3.2",
+  "license": "BSD-3-Clause",
+  "author": "Michael Ridgway <mcridgway@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/mridgway/hoist-non-react-statics.git"
+  }
+}

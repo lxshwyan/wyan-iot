@@ -1,0 +1,159 @@
+{
+  "version": 2,
+  "dependencies": {
+    "net10.0": {
+      "iotplatform.adapters.inmemory": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )",
+          "IoTPlatform.Modules.Assets": "[0.1.0, )",
+          "IoTPlatform.Modules.Audit": "[0.1.0, )",
+          "IoTPlatform.Modules.Commands": "[0.1.0, )",
+          "IoTPlatform.Modules.Devices": "[0.1.0, )",
+          "IoTPlatform.Modules.Diagnostics": "[0.1.0, )",
+          "IoTPlatform.Modules.DriverRuntime": "[0.1.0, )",
+          "IoTPlatform.Modules.Fleet": "[0.1.0, )",
+          "IoTPlatform.Modules.Integrations": "[0.1.0, )",
+          "IoTPlatform.Modules.Maintenance": "[0.1.0, )",
+          "IoTPlatform.Modules.Operations": "[0.1.0, )",
+          "IoTPlatform.Modules.Products": "[0.1.0, )",
+          "IoTPlatform.Modules.Rules": "[0.1.0, )",
+          "IoTPlatform.Modules.Solutions": "[0.1.0, )",
+          "IoTPlatform.Modules.Telemetry": "[0.1.0, )",
+          "IoTPlatform.Modules.Tenancy": "[0.1.0, )",
+          "IoTPlatform.Modules.Video": "[0.1.0, )"
+        }
+      },
+      "iotplatform.buildingblocks.application": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Contracts": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.buildingblocks.contracts": {
+        "type": "Project"
+      },
+      "iotplatform.buildingblocks.domain": {
+        "type": "Project"
+      },
+      "iotplatform.buildingblocks.drivers": {
+        "type": "Project"
+      },
+      "iotplatform.modules.assets": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.audit": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.commands": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )",
+          "IoTPlatform.Modules.Products": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.devices": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.diagnostics": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.driverruntime": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Drivers": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.fleet": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.integrations": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.maintenance": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.operations": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.products": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.rules": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Contracts": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.solutions": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.telemetry": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Contracts": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.tenancy": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      },
+      "iotplatform.modules.video": {
+        "type": "Project",
+        "dependencies": {
+          "IoTPlatform.BuildingBlocks.Application": "[0.1.0, )",
+          "IoTPlatform.BuildingBlocks.Domain": "[0.1.0, )"
+        }
+      }
+    }
+  }
+}

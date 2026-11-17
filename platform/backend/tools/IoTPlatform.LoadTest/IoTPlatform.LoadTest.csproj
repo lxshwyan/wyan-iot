@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.InMemory/IoTPlatform.Adapters.InMemory.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/IoTPlatform.BuildingBlocks.Application/IoTPlatform.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/IoTPlatform.BuildingBlocks.Contracts/IoTPlatform.BuildingBlocks.Contracts.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Telemetry/IoTPlatform.Modules.Telemetry.csproj" />
+  </ItemGroup>
+</Project>

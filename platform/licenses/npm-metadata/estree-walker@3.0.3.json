@@ -1,0 +1,10 @@
+{
+  "name": "estree-walker",
+  "version": "3.0.3",
+  "license": "MIT",
+  "author": "Rich Harris",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Rich-Harris/estree-walker"
+  }
+}

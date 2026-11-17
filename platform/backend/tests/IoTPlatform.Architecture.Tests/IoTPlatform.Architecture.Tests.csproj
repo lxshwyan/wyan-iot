@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.NewLifeIoT/IoTPlatform.Adapters.NewLifeIoT.csproj" />
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.ModbusTcp/IoTPlatform.Adapters.ModbusTcp.csproj" />
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.ModbusRtu/IoTPlatform.Adapters.ModbusRtu.csproj" />
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.OpcUa/IoTPlatform.Adapters.OpcUa.csproj" />
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.Bacnet/IoTPlatform.Adapters.Bacnet.csproj" />
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.S7/IoTPlatform.Adapters.S7.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/IoTPlatform.BuildingBlocks.Drivers/IoTPlatform.BuildingBlocks.Drivers.csproj" />
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.Identity/IoTPlatform.Adapters.Identity.csproj" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.InMemory/IoTPlatform.Adapters.InMemory.csproj" />
+    <ProjectReference Include="../../src/Adapters/IoTPlatform.Adapters.PostgreSql/IoTPlatform.Adapters.PostgreSql.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/IoTPlatform.BuildingBlocks.Application/IoTPlatform.BuildingBlocks.Application.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/IoTPlatform.BuildingBlocks.Contracts/IoTPlatform.BuildingBlocks.Contracts.csproj" />
+    <ProjectReference Include="../../src/BuildingBlocks/IoTPlatform.BuildingBlocks.Domain/IoTPlatform.BuildingBlocks.Domain.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Devices/IoTPlatform.Modules.Devices.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Audit/IoTPlatform.Modules.Audit.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Products/IoTPlatform.Modules.Products.csproj" />
+    <ProjectReference Include="../../src/Modules/IoTPlatform.Modules.Tenancy/IoTPlatform.Modules.Tenancy.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Drivers/IoTPlatform.BuildingBlocks.Drivers.csproj" />
+    <ProjectReference Include="../../Modules/IoTPlatform.Modules.Commands/IoTPlatform.Modules.Commands.csproj" />
+  </ItemGroup>
+</Project>

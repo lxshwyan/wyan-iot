@@ -1,0 +1,10 @@
+{
+  "name": "psl",
+  "version": "1.15.0",
+  "license": "MIT",
+  "author": "Lupo Montero <lupomontero@gmail.com> (https://lupomontero.com/)",
+  "repository": {
+    "type": "git",
+    "url": "git@github.com:lupomontero/psl.git"
+  }
+}

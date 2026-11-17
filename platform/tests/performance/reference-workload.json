@@ -1,0 +1,10 @@
+{
+  "name": "ten-thousand-device-reference",
+  "devices": 10000,
+  "simultaneouslyOnline": 10000,
+  "pointsPerDevice": 20,
+  "reportIntervalSeconds": 5,
+  "burstMultiplier": 2,
+  "expectedAveragePointsPerSecond": 40000,
+  "expectedBurstPointsPerSecond": 80000
+}

@@ -1,0 +1,11 @@
+{
+  "name": "querystringify",
+  "version": "2.2.0",
+  "license": "MIT",
+  "author": "Arnout Kazemier",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/unshiftio/querystringify"
+  },
+  "homepage": "https://github.com/unshiftio/querystringify"
+}

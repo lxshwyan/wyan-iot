@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="NModbus" />
+    <PackageReference Include="NModbus.Serial" />
+    <PackageReference Include="System.IO.Ports" />
+    <ProjectReference Include="../../BuildingBlocks/IoTPlatform.BuildingBlocks.Drivers/IoTPlatform.BuildingBlocks.Drivers.csproj" />
+  </ItemGroup>
+</Project>

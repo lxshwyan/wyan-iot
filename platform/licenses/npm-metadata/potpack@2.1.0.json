@@ -1,0 +1,11 @@
+{
+  "name": "potpack",
+  "version": "2.1.0",
+  "license": "ISC",
+  "author": "Vladimir Agafonkin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mapbox/potpack.git"
+  },
+  "homepage": "https://mapbox.github.io/potpack/"
+}

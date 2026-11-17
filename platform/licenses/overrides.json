@@ -1,0 +1,85 @@
+{
+  "bitfaster.caching/2.6.1": {
+    "license": "MIT",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/bitfaster.caching/2.6.1"
+  },
+  "microsoft.data.sqlclient.sni.runtime/5.2.0": {
+    "license": "LicenseRef-Microsoft-SNI",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/microsoft.data.sqlclient.sni.runtime/5.2.0"
+  },
+  "mqttnet/5.2.0.1603": {
+    "license": "MIT",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/mqttnet/5.2.0.1603"
+  },
+  "nmodbus.serial/3.0.83": {
+    "license": "MIT",
+    "reason": "Serial and core 3.0.83 packages declare the same NModbus source commit d96e7707a08cebe7f436087e7d575c930963d91a; retained core package license.",
+    "source": "https://github.com/NModbus/NModbus/blob/d96e7707a08cebe7f436087e7d575c930963d91a/LICENSE.txt",
+    "evidenceFile": "reviewed/nmodbus-3.0.83.txt"
+  },
+  "nmodbus/3.0.83": {
+    "license": "MIT",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/nmodbus/3.0.83"
+  },
+  "opcfoundation.netstandard.opc.ua.client/2.0.0": {
+    "license": "MIT",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/opcfoundation.netstandard.opc.ua.client/2.0.0"
+  },
+  "opcfoundation.netstandard.opc.ua.configuration/2.0.0": {
+    "license": "MIT",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/opcfoundation.netstandard.opc.ua.configuration/2.0.0"
+  },
+  "opcfoundation.netstandard.opc.ua.core.schema/2.0.0": {
+    "license": "MIT",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/opcfoundation.netstandard.opc.ua.core.schema/2.0.0"
+  },
+  "opcfoundation.netstandard.opc.ua.core.types/2.0.0": {
+    "license": "MIT",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/opcfoundation.netstandard.opc.ua.core.types/2.0.0"
+  },
+  "opcfoundation.netstandard.opc.ua.core/2.0.0": {
+    "license": "MIT",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/opcfoundation.netstandard.opc.ua.core/2.0.0"
+  },
+  "opcfoundation.netstandard.opc.ua.security.certificates/2.0.0": {
+    "license": "MIT",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/opcfoundation.netstandard.opc.ua.security.certificates/2.0.0"
+  },
+  "opcfoundation.netstandard.opc.ua.types/2.0.0": {
+    "license": "MIT",
+    "reason": "Reviewed the exact package bundled license text; preserved verbatim.",
+    "source": "https://www.nuget.org/packages/opcfoundation.netstandard.opc.ua.types/2.0.0"
+  },
+  "s7netplus/0.20.0": {
+    "license": "MIT",
+    "reason": "Reviewed upstream License.txt at the exact repository commit declared by this package.",
+    "source": "https://github.com/S7NetPlus/s7netplus/blob/f1ae0ea084e712b59e414de6aaee7d196244a239/License.txt",
+    "evidenceFile": "reviewed/s7netplus-0.20.0.txt"
+  },
+  "sqlsugarcorenodrive/5.1.4.221": {
+    "license": "Apache-2.0",
+    "reason": "Exact package nuspec declares the Apache-2.0 license URL (legacy metadata); retained nuspec.",
+    "source": "http://www.apache.org/licenses/LICENSE-2.0.html"
+  },
+  "systemcommon/8.5.0": {
+    "license": "Apache-2.0",
+    "reason": "Exact package nuspec declares the Apache-2.0 license URL (legacy metadata); retained nuspec.",
+    "source": "http://www.apache.org/licenses/LICENSE-2.0.html"
+  },
+  "xunit.abstractions/2.0.3": {
+    "license": "Apache-2.0",
+    "reason": "Legacy package license URL points to the upstream xUnit Apache-2.0 license; xUnit v2 companion package metadata also declares Apache-2.0.",
+    "source": "https://github.com/xunit/xunit/blob/v2/license.txt",
+    "evidenceFile": "reviewed/xunit-v2-license.txt"
+  }
+}

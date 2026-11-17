@@ -1,0 +1,11 @@
+{
+  "name": "@mapbox/tiny-sdf",
+  "version": "2.3.0",
+  "license": "BSD-2-Clause",
+  "author": "Vladimir Agafonkin",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mapbox/tiny-sdf.git"
+  },
+  "homepage": "https://github.com/mapbox/tiny-sdf#readme"
+}

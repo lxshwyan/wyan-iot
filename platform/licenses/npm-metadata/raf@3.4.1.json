@@ -1,0 +1,10 @@
+{
+  "name": "raf",
+  "version": "3.4.1",
+  "license": "MIT",
+  "author": "Chris Dickinson <chris@neversaw.us>",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/chrisdickinson/raf.git"
+  }
+}

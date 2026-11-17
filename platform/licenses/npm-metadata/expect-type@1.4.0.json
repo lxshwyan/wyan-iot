@@ -1,0 +1,10 @@
+{
+  "name": "expect-type",
+  "version": "1.4.0",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/mmkal/expect-type.git"
+  },
+  "homepage": "https://github.com/mmkal/expect-type#readme"
+}

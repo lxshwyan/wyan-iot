@@ -1,0 +1,12 @@
+{
+  "name": "@oxc-project/types",
+  "version": "0.152.0",
+  "license": "MIT",
+  "author": "Boshen and oxc contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/oxc-project/oxc.git",
+    "directory": "npm/oxc-types"
+  },
+  "homepage": "https://oxc.rs"
+}

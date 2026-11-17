@@ -1,0 +1,10 @@
+{
+  "name": "@iot-platform/auth",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "dependencies": {
+    "oidc-client-ts": "3.5.0"
+  }
+}

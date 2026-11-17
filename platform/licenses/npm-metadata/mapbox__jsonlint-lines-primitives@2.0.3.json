@@ -1,0 +1,10 @@
+{
+  "name": "@mapbox/jsonlint-lines-primitives",
+  "version": "2.0.3",
+  "license": "MIT",
+  "author": "Zach Carter <zach@carter.name> (http://zaa.ch)",
+  "repository": {
+    "type": "git",
+    "url": "git://github.com/mapbox/jsonlint.git"
+  }
+}
