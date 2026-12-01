@@ -21,6 +21,13 @@ internal static class IncidentOperationsEndpoints
         group.MapGet("/notifications", ListNotificationsAsync);
         group.MapPost("/notifications/{id:guid}/read", MarkNotificationReadAsync);
         group.MapGet("/work-orders", ListWorkOrdersAsync);
+        group.MapGet("/work-orders/{id:guid}", async (Guid tenantId, Guid id, HttpContext context, IOperationsStore store,
+            RequestSecurityService security, CancellationToken ct) =>
+        {
+            await security.AuthorizeAsync(context, tenantId, PlatformActions.OperationsRead, "work-order", id, ct);
+            var order = await store.FindWorkOrderAsync(tenantId, id, ct);
+            return order is null ? Results.NotFound() : Results.Ok(ToResponse(order));
+        });
         group.MapPost("/work-orders", CreateWorkOrderAsync);
         group.MapGet("/work-orders/{id:guid}/activities", ListWorkOrderActivitiesAsync);
         group.MapPost("/work-orders/{id:guid}/transition", TransitionWorkOrderAsync);

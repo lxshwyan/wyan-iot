@@ -569,6 +569,20 @@ public sealed class PostgreSqlContractTests
         var batchTask = new BatchCommandTask(Guid.NewGuid(), tenantA, "door.open", 4, [deviceCommand.Id], Now, false, null);
         await batchStore.AddAsync(batchTask);
         Assert.Equal(deviceCommand.Id, Assert.Single((await batchStore.FindAsync(tenantA, batchTask.Id))!.CommandIds));
+        var historyStore = scope.ServiceProvider.GetRequiredService<ICommandHistoryStore>();
+        var query = new CommandHistoryQuery(tenantA, false, parent.Id, productA.Id, Now, Now, "Succeeded",
+            parent.ExternalId, new HashSet<Guid>(), new HashSet<Guid>(), 1, 10);
+        var commandsPage = await historyStore.QueryAsync(query, default);
+        Assert.Equal(deviceCommand.Id, Assert.Single(commandsPage.Items).Id);
+        Assert.Equal(1, commandsPage.Succeeded);
+        var batchPage = await historyStore.QueryAsync(query with { Batches = true, Status = "Completed" }, default);
+        Assert.Equal(batchTask.Id, Assert.Single(batchPage.Items).Id);
+        Assert.Equal(1, batchPage.Total);
+        var emptyPage = await historyStore.QueryAsync(query with { Page = 2 }, default);
+        Assert.Empty(emptyPage.Items);
+        Assert.Equal(1, emptyPage.Total);
+        Assert.Empty((await historyStore.QueryAsync(query with { Batches = true, Status = "", DeniedDevices = new HashSet<Guid> { parent.Id } }, default)).Items);
+        Assert.Contains(parent.Id, await latestState.GetReportedDevicesAsync(tenantA, new HashSet<Guid> { parent.Id }, default));
         Assert.Equal(batchTask.Id, (await batchStore.FindContainingCommandAsync(tenantA, deviceCommand.Id))?.Id);
 
         var rule = AutomationRule.CreateDraft(
@@ -632,6 +646,9 @@ public sealed class PostgreSqlContractTests
             Guid.NewGuid(), tenantA, alarm.Id, incident.Id, "WO-20261008-00000001",
             "处理电压告警", alarm.Message, WorkOrderPriority.Urgent, "owner-a", "owner-a", Now);
         await operationsStore.AddWorkOrderAsync(workOrder);
+        var links = await operationsStore.GetAlarmLinksAsync(tenantA, new HashSet<Guid> { alarm.Id }, default);
+        Assert.Equal(workOrder.Number, links[alarm.Id].WorkOrderNumber);
+        Assert.Equal(incident.Status, links[alarm.Id].Status);
         await operationsStore.AddWorkOrderActivityAsync(WorkOrderActivity.Create(
             Guid.NewGuid(), workOrder, "created", "owner-a", "数据库契约", Now));
         Assert.Equal(workOrder.Id, Assert.Single(await operationsStore.ListWorkOrdersAsync(tenantA, WorkOrderStatus.Open, 10)).Id);

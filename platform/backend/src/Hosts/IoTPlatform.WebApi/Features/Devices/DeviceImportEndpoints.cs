@@ -1,6 +1,7 @@
 using IoTPlatform.BuildingBlocks.Application;
 using IoTPlatform.BuildingBlocks.Domain;
 using IoTPlatform.Modules.Fleet;
+using IoTPlatform.Modules.Telemetry;
 using IoTPlatform.Modules.Tenancy;
 
 namespace IoTPlatform.WebApi;
@@ -31,11 +32,18 @@ internal static class DeviceImportEndpoints
             var page = await store.QueryAsync(tenantId, DeviceImportService.Kind, query, ct);
             return Results.Ok(new { items = page.Items.Select(row => new { row.Id, row.Name, row.State, row.Revision, row.UpdatedAt, summary = row.Data }), page.Total, query.Page, query.PageSize });
         });
-        group.MapGet("/{id:guid}", async (Guid tenantId, Guid id, HttpContext context, IPlatformDocumentStore store,
-            RequestSecurityService security, CancellationToken ct) =>
+        group.MapGet("/{id:guid}", async (Guid tenantId, Guid id, bool? includeReporting, HttpContext context, IPlatformDocumentStore store,
+            RequestSecurityService security, TenantAccessService access, ILatestDeviceStateStore latest, CancellationToken ct) =>
         {
-            await security.AuthorizeAsync(context, tenantId, PlatformActions.DevicesWrite, "fleet-import", id, ct);
-            return Results.Ok(DeviceImportService.PublicBatch(await RequiredAsync(store, tenantId, id, ct)));
+            var actor = await security.AuthorizeAsync(context, tenantId, PlatformActions.DevicesWrite, "fleet-import", id, ct);
+            var batch = await RequiredAsync(store, tenantId, id, ct);
+            if (includeReporting != true) return Results.Ok(DeviceImportService.PublicBatch(batch));
+            var denied = await access.GetDeniedResourceIdsAsync(actor, tenantId, PlatformActions.TelemetryRead, "device", ct);
+            var visible = batch.Read<DeviceImportBatch>().Rows
+                .Where(item => item.Status is "Created" or "Active" or "NeedsAttention")
+                .Select(item => item.DeviceId).Where(device => !denied.Contains(device)).ToHashSet();
+            var reported = visible.Count > 0 ? await latest.GetReportedDevicesAsync(tenantId, visible, ct) : new HashSet<Guid>();
+            return Results.Ok(DeviceImportService.PublicBatch(batch, visible, reported));
         });
         group.MapPost("/{id:guid}/confirm", async (Guid tenantId, Guid id, long expectedRevision, HttpContext context,
             IPlatformDocumentStore store, DeviceImportService service, RequestSecurityService security, CancellationToken ct) =>

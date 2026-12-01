@@ -1,6 +1,8 @@
 using IoTPlatform.BuildingBlocks.Contracts.Rules;
 using IoTPlatform.BuildingBlocks.Domain;
 using IoTPlatform.Modules.Devices;
+using IoTPlatform.Modules.Operations;
+using IoTPlatform.BuildingBlocks.Application;
 using IoTPlatform.Modules.Products;
 using IoTPlatform.Modules.Rules;
 using IoTPlatform.Modules.Tenancy;
@@ -46,12 +48,12 @@ internal static class RuleEndpoints
 
         var alarms = endpoints.MapGroup("/api/v1/alarms").WithTags("Alarms");
         alarms.MapGet("/", ListAlarmsAsync);
-        alarms.MapGet("/{id:guid}", async (Guid id, Guid tenantId, HttpContext context, IAlarmStore store, RequestSecurityService security, CancellationToken ct) =>
+        alarms.MapGet("/{id:guid}", async (Guid id, Guid tenantId, bool? includeOperations, HttpContext context, IAlarmStore store, IOperationsStore operations, TenantAccessService access, RequestSecurityService security, CancellationToken ct) =>
         {
-            await security.AuthorizeAsync(context, tenantId, PlatformActions.AlarmsRead, "alarm", id, ct);
+            var actor = await security.AuthorizeAsync(context, tenantId, PlatformActions.AlarmsRead, "alarm", id, ct);
             var alarm = await store.FindAsync(tenantId, id, ct) ?? throw new IoTPlatform.BuildingBlocks.Application.ResourceNotFoundException("alarm.not_found", "告警不存在。");
             await security.AuthorizeAsync(context, tenantId, PlatformActions.DevicesRead, "device", alarm.DeviceId, ct);
-            return Results.Ok(ToResponse(alarm));
+            return Results.Ok((await AlarmRowsAsync([alarm], tenantId, includeOperations, operations, access, actor, ct)).Single());
         });
         alarms.MapPost("/{id:guid}/resolve-scene", async (Guid id, Guid tenantId, AcknowledgeAlarmRequest request, HttpContext context, SceneService scenes, RequestSecurityService security, CancellationToken ct) =>
         {
@@ -60,7 +62,7 @@ internal static class RuleEndpoints
             await security.RecordSucceededAsync(context, actor, tenantId, PlatformActions.AlarmsManage, "alarm", id, request.Comment, ct);
             return Results.Ok(ToResponse(alarm));
         });
-        alarms.MapGet("/query", async (Guid tenantId, string? status, string? search, string? cursor, int? limit, Guid? groupId,
+        alarms.MapGet("/query", async (Guid tenantId, string? status, string? search, string? cursor, int? limit, Guid? groupId, bool? includeOperations, IOperationsStore operations,
             HttpContext context, IAlarmStore store, DeviceService devices, IoTPlatform.Modules.Fleet.FleetService fleet,
             TenantAccessService access, RequestSecurityService security, CancellationToken cancellationToken) =>
         {
@@ -76,7 +78,7 @@ internal static class RuleEndpoints
             var more = offset + page.Items.Count < page.Total;
             return Results.Ok(new
             {
-                items = page.Items.Select(ToResponse),
+                items = await AlarmRowsAsync(page.Items, tenantId, includeOperations, operations, access, actor, cancellationToken),
                 total = page.Total,
                 hasMore = more,
                 nextCursor = more ? IoTPlatform.BuildingBlocks.Application.OffsetCursor.Encode(offset + size) : null
@@ -228,6 +230,35 @@ internal static class RuleEndpoints
         rule.CooldownSeconds, rule.MaximumTriggersPerHour,
         rule.Linkage is null ? null : new RuleLinkageDto(rule.Linkage.DeviceId, rule.Linkage.CommandType, rule.Linkage.Parameters, rule.Linkage.MaximumDepth),
         rule.CreatedAt, rule.PublishedAt);
+
+    private static async Task<IReadOnlyList<AlarmResponse>> AlarmRowsAsync(IReadOnlyList<Alarm> alarms, Guid tenantId,
+        bool? includeOperations, IOperationsStore store, TenantAccessService access, ActorPrincipal actor, CancellationToken ct)
+    {
+        var rows = alarms.Select(ToResponse).ToArray();
+        if (includeOperations != true || rows.Length == 0) return rows;
+        var capabilities = await access.GetCapabilitiesAsync(actor, tenantId, ct);
+        var readIncidents = capabilities.Contains(new ResourceCapability(PlatformActions.OperationsRead, "alarm-incident"));
+        var readOrders = capabilities.Contains(new ResourceCapability(PlatformActions.OperationsRead, "work-order"));
+        if (!readIncidents && !readOrders) return rows;
+        var deniedIncidents = readIncidents ? await access.GetDeniedResourceIdsAsync(actor, tenantId, PlatformActions.OperationsRead, "alarm-incident", ct) : null;
+        var deniedOrders = readOrders ? await access.GetDeniedResourceIdsAsync(actor, tenantId, PlatformActions.OperationsRead, "work-order", ct) : null;
+        var links = await store.GetAlarmLinksAsync(tenantId, rows.Select(a => a.Id).ToHashSet(), ct);
+        return rows.Select(row =>
+        {
+            var link = links[row.Id];
+            var incidentVisible = deniedIncidents is not null && (link.IncidentId is not Guid incident || !deniedIncidents.Contains(incident));
+            var orderVisible = deniedOrders is not null && (link.WorkOrderId is not Guid order || !deniedOrders.Contains(order));
+            return row with
+            {
+                IncidentVisible = incidentVisible, WorkOrderVisible = orderVisible,
+                IncidentStatus = incidentVisible ? link.Status?.ToString() : null,
+                CurrentStage = incidentVisible ? link.Stage : null,
+                NextEscalationAt = incidentVisible ? link.NextEscalationAt : null,
+                WorkOrderId = orderVisible ? link.WorkOrderId : null,
+                WorkOrderNumber = orderVisible ? link.WorkOrderNumber : null
+            };
+        }).ToArray();
+    }
 
     private static AlarmResponse ToResponse(Alarm alarm) => new(
         alarm.Id, alarm.TenantId, alarm.RuleId, alarm.DeviceId, alarm.AlarmType, alarm.Severity.ToString(),

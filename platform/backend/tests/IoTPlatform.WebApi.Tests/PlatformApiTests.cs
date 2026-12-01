@@ -369,6 +369,28 @@ public sealed class PlatformApiTests : IClassFixture<SimulatorApiFactory>
             $"/api/v1/incident-operations/work-orders?tenantId={tenant.Id}")).RootElement;
         var workOrder = Assert.Single(workOrders.EnumerateArray());
         var workOrderId = workOrder.GetProperty("id").GetGuid();
+        using (var scope = _factory.Services.CreateScope())
+        {
+            var services = scope.ServiceProvider;
+            await services.GetRequiredService<IDeviceStore>().AddAsync(Device.Create(alarm.DeviceId, tenant.Id, Guid.NewGuid(),
+                null, "告警传感器", "alarm-sensor", alarm.FirstOccurredAt));
+            var operations = services.GetRequiredService<IOperationsStore>();
+            var original = (await operations.FindWorkOrderAsync(tenant.Id, workOrderId))!;
+            var first = (await operations.FindIncidentByAlarmAsync(tenant.Id, alarm.Id))!;
+            for (var index = 1; index <= 501; index++)
+            {
+                var newer = first with { Id = Guid.NewGuid(), AlarmId = Guid.NewGuid(), LastOccurredAt = first.LastOccurredAt.AddSeconds(index) };
+                await operations.TryAddIncidentAsync(newer);
+                await operations.AddWorkOrderAsync(original with { Id = Guid.NewGuid(), AlarmId = newer.AlarmId,
+                    IncidentId = newer.Id, Number = $"WO-test-{index}", UpdatedAt = original.UpdatedAt.AddSeconds(index) });
+            }
+        }
+        var alarmPage = await _client.GetFromJsonAsync<JsonElement>($"/api/v1/alarms/query?tenantId={tenant.Id}&includeOperations=true");
+        var linked = Assert.Single(alarmPage.GetProperty("items").EnumerateArray());
+        Assert.Equal(workOrderId, linked.GetProperty("workOrderId").GetGuid());
+        Assert.Equal("Exhausted", linked.GetProperty("incidentStatus").GetString());
+        var linkedOrder = await _client.GetFromJsonAsync<JsonElement>($"/api/v1/incident-operations/work-orders/{workOrderId}?tenantId={tenant.Id}");
+        Assert.Equal(linked.GetProperty("workOrderNumber").GetString(), linkedOrder.GetProperty("number").GetString());
         async Task<HttpResponseMessage> Transition(string action, string? comment = null) =>
             await _client.PostAsJsonAsync(
                 $"/api/v1/incident-operations/work-orders/{workOrderId}/transition",
@@ -1394,6 +1416,26 @@ public sealed class PlatformApiTests : IClassFixture<SimulatorApiFactory>
         Assert.NotNull(completedBatch);
         Assert.Equal("Completed", completedBatch.Status);
         Assert.Equal(2, completedBatch.Succeeded);
+
+        using var historyScope = _factory.Services.CreateScope();
+        var commands = historyScope.ServiceProvider.GetRequiredService<IoTPlatform.Modules.Commands.ICommandStore>();
+        var batches = historyScope.ServiceProvider.GetRequiredService<IoTPlatform.Modules.Commands.IBatchCommandStore>();
+        var original = (await commands.FindAsync(tenant.Id, completedBatch.Items[0].Id))!;
+        var originalBatch = (await batches.FindAsync(tenant.Id, completedBatch.Id))!;
+        for (var i = 1; i <= 301; i++)
+        {
+            var newer = original with { Id = Guid.NewGuid(), CreatedAt = original.CreatedAt.AddDays(1), IdempotencyKey = $"history-{i}" };
+            await commands.AddAsync(newer);
+            if (i <= 101)
+                await batches.AddAsync(originalBatch with { Id = Guid.NewGuid(), CommandIds = [newer.Id],
+                    CreatedAt = newer.CreatedAt, IdempotencyKey = $"batch-history-{i}" });
+        }
+        var historyUrl = $"/api/v1/commands/history?tenantId={tenant.Id}&deviceId={original.DeviceId}&pageSize=1";
+        var oldCommand = await _client.GetFromJsonAsync<JsonElement>($"{historyUrl}&status=Succeeded&search={original.Id}");
+        Assert.Equal(original.Id, Assert.Single(oldCommand.GetProperty("items").EnumerateArray()).GetProperty("id").GetGuid());
+        var lastBatch = await _client.GetFromJsonAsync<JsonElement>($"{historyUrl}&batches=true&status=Completed&page=102");
+        Assert.Equal(102, lastBatch.GetProperty("total").GetInt32());
+        Assert.Equal(originalBatch.Id, Assert.Single(lastBatch.GetProperty("items").EnumerateArray()).GetProperty("id").GetGuid());
     }
 
     [Fact]

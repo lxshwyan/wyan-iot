@@ -169,6 +169,10 @@
       "sha256": "95352bc89210fec9ee74353d92b10430a20865941b73eed95611cce4aac06102"
     },
     {
+      "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.InMemory/InMemoryCommandHistoryStore.cs",
+      "sha256": "00a440974e4c78f3cce6a4d3b0bf648305aea07aa2c1744a5de0acfc745b09e7"
+    },
+    {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.InMemory/InMemoryCommandStores.cs",
       "sha256": "4017fecedfe7e64c53833dd188355b44b8fb9b9f9a3996e1491a746b68451e9b"
     },
@@ -218,7 +222,7 @@
     },
     {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.InMemory/InMemoryOperationsStore.cs",
-      "sha256": "6bc2d30b432d48d2469a43fdc823e5d441a72e893f87bec5e3c0302dca1b960b"
+      "sha256": "67852870c8ccf63b32c88c13068180390f119ba4ec4b853f0c1ba229d0df0560"
     },
     {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.InMemory/InMemoryPlatformDocumentStore.cs",
@@ -246,7 +250,7 @@
     },
     {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.InMemory/InMemoryTelemetryStores.cs",
-      "sha256": "cff586ad4b05289efc487614044bdf5dc990cf6ce948ec1cc7fab3d0bfada71f"
+      "sha256": "47ba096fcf689c8cb2813ab7c9b05ba99c89287b4bf7cbd5d75a8aeee68562ae"
     },
     {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.InMemory/InMemoryTenantAccessStore.cs",
@@ -533,6 +537,10 @@
       "sha256": "dc117bd4a41efb2279731ffe334f9db5d123631f5efdf1c4a9cba186d063ed47"
     },
     {
+      "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.PostgreSql/PostgreSqlCommandHistoryStore.cs",
+      "sha256": "3fa7f36367f85fe9fbd5da875068f639e89cdb651985a18b5ef3871964cd1a2e"
+    },
+    {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.PostgreSql/PostgreSqlCommandObservationStore.cs",
       "sha256": "f4fddf3d80f6441b61fcd1b3e74c71cc7f21764819f85f151292cc955896f455"
     },
@@ -598,7 +606,7 @@
     },
     {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.PostgreSql/PostgreSqlOperationsStore.cs",
-      "sha256": "baf079f851a6e1c2ad6852d4a35348e10194ba7c19d98c86de36f049a9bf75eb"
+      "sha256": "c72ef7bcf87b55abde5e1949540f0178cd97170a0f2c4424e2b2a4e34f80a984"
     },
     {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.PostgreSql/PostgreSqlOptions.cs",
@@ -626,7 +634,7 @@
     },
     {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.PostgreSql/PostgreSqlServiceCollectionExtensions.cs",
-      "sha256": "71eaca90ede5d1812b6dabba41125b4fc9459b79e48c71a2604da0e214532900"
+      "sha256": "df4c94332a83e1eb7a70aa13eaaf8945aedf467e520beb222015dd7e9252ac53"
     },
     {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.PostgreSql/PostgreSqlSolutionInstallationStore.cs",
@@ -642,7 +650,7 @@
     },
     {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.PostgreSql/PostgreSqlTelemetryStores.cs",
-      "sha256": "a0f9fe66958ddf2df6b9a9ff6ec9b815b30374bef00e999121da7c45dc481d2e"
+      "sha256": "68c09748a1fb89144c776839cc44c70a3f0b2269d640a7cd98b367d43cda5663"
     },
     {
       "path": "platform/backend/src/Adapters/IoTPlatform.Adapters.PostgreSql/PostgreSqlTelemetryWriteUnitOfWork.cs",
@@ -810,7 +818,7 @@
     },
     {
       "path": "platform/backend/src/BuildingBlocks/IoTPlatform.BuildingBlocks.Contracts/Rules/RuleContracts.cs",
-      "sha256": "3fc17154a4e4da38a0a9169f244ddc169db8353934b910cdac05288cb848f8ac"
+      "sha256": "c7695ebf76a26a8163cbb93b83b26728c48871f50b0a2c30f2f6d3045a9fee68"
     },
     {
       "path": "platform/backend/src/BuildingBlocks/IoTPlatform.BuildingBlocks.Contracts/Solutions/SolutionContracts.cs",
@@ -962,7 +970,7 @@
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Features/Automation/RuleEndpoints.cs",
-      "sha256": "049c4a855be3b9f1ba903b6cd372e5efefd2b37a385f1376a9b9a7e87af03b2a"
+      "sha256": "efcb7df37a9f7802bc5884a339ee774ef5a7689c372a0c99e0816eae273afa18"
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Features/Automation/RuleIntegration.cs",
@@ -982,7 +990,7 @@
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Features/Commands/CommandEndpoints.cs",
-      "sha256": "4b5fdb95d99fa9ae47092204e1c1eb780734a5c066cfb878687655f81b3954e1"
+      "sha256": "0a320610e24ed0ca56d17a55dbf7a9783b499341db20ce2f5009dcb8abd8734e"
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Features/Commands/CommandObservationDispatcherWorker.cs",
@@ -1022,11 +1030,11 @@
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Features/Devices/DeviceImportEndpoints.cs",
-      "sha256": "31e889105ea57d031b25b106ea7fddabb39254c0cf49e30688f975a386dd825a"
+      "sha256": "8c87fb364022af796cd2c79b7b967ab637bbf3e4216aeb31bcd5211168627f94"
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Features/Devices/DeviceImportService.cs",
-      "sha256": "39a86c14a033a6d7325e1964e6e69c07598f429a094847611310ce049529f833"
+      "sha256": "5f1e50d2d04f88d417ea8c069d2e4271327ea51008c06ee35c6cfbd487301895"
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Features/Devices/DiscoveryEndpoints.cs",
@@ -1110,7 +1118,7 @@
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Features/Operations/IncidentOperationsEndpoints.cs",
-      "sha256": "34b18d2276ff2f27c00067e9158af9861684782618bc81859267dfe1f4da1939"
+      "sha256": "57691d18604d10da72682163af41dc0d53743ee4b057b56cc02adde5db36cb1d"
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Features/Operations/IncidentOperationsInfrastructure.cs",
@@ -1190,7 +1198,7 @@
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Program.cs",
-      "sha256": "11193462fe6eef50f93bb31807200579e2739f8de7078a773885bd2a7f96a638"
+      "sha256": "2fc0028dd1b9b59e2c97396ec2060144fc6e78aa89a8959ab44385262eb73180"
     },
     {
       "path": "platform/backend/src/Hosts/IoTPlatform.WebApi/Properties/launchSettings.json",
@@ -1275,6 +1283,10 @@
     {
       "path": "platform/backend/src/Modules/IoTPlatform.Modules.Commands/CommandApplication.cs",
       "sha256": "6ccc8f88a39cfd95af6bdd9343c07c16a67f917420d4bc9feb03a9839fb35337"
+    },
+    {
+      "path": "platform/backend/src/Modules/IoTPlatform.Modules.Commands/CommandHistory.cs",
+      "sha256": "b7fbc40695585b5b60fd63b1a1191be050ba306625e203b02ac781fc479d52eb"
     },
     {
       "path": "platform/backend/src/Modules/IoTPlatform.Modules.Commands/CommandObservationOutbox.cs",
@@ -1454,7 +1466,7 @@
     },
     {
       "path": "platform/backend/src/Modules/IoTPlatform.Modules.Operations/OperationsApplication.cs",
-      "sha256": "bcb64f67c932a16315b4d9a16880b39c1421a4886eab0f606d4a06b42b8fed18"
+      "sha256": "d4eff8bd94d7794dfbe99b34a4f5024492f7b33d871cff5ff68b7b17c37db2ce"
     },
     {
       "path": "platform/backend/src/Modules/IoTPlatform.Modules.Operations/OperationsDomain.cs",
@@ -1566,7 +1578,7 @@
     },
     {
       "path": "platform/backend/src/Modules/IoTPlatform.Modules.Telemetry/TelemetryApplication.cs",
-      "sha256": "554f856245898d5c776bdf1433a410edea87552d917fe61b75933f58bd67cbf9"
+      "sha256": "761aba057099c5f63e9c3cbb86a88ec902f173d89df20bc91d724430fa668bb6"
     },
     {
       "path": "platform/backend/src/Modules/IoTPlatform.Modules.Telemetry/TelemetryObservationOutbox.cs",
@@ -1794,7 +1806,7 @@
     },
     {
       "path": "platform/backend/tests/IoTPlatform.PostgreSql.Tests/PostgreSqlContractTests.cs",
-      "sha256": "0ae3832f474bbdfe0dbeb9423b8c10cb05f2b6437b89aa572bf3409217c5e78d"
+      "sha256": "950d7f8f6dd84605915c3a1ea84662865b168db3fb6fd7e5ddfe1298affe7b97"
     },
     {
       "path": "platform/backend/tests/IoTPlatform.PostgreSql.Tests/packages.lock.json",
@@ -1814,7 +1826,7 @@
     },
     {
       "path": "platform/backend/tests/IoTPlatform.WebApi.Tests/DeliverableWorkflowTests.cs",
-      "sha256": "7c97c9bab61310055f3eb81bb7f1a8bda9684d21863b45a0edfe3591d3e96204"
+      "sha256": "1d6876bb6eff38c105eb00c0c0e7759c4ebd875199ea2005e4c23d34d2f2a9f1"
     },
     {
       "path": "platform/backend/tests/IoTPlatform.WebApi.Tests/GatewayAssignmentApiTests.cs",
@@ -1830,7 +1842,7 @@
     },
     {
       "path": "platform/backend/tests/IoTPlatform.WebApi.Tests/PlatformApiTests.cs",
-      "sha256": "fe2a91151b0f7f3f1f5a077ec7076f1f29cac61b1ad9a3169a62b6a63db42dac"
+      "sha256": "a2b7bbc06f0d6156f9cee60e56d5c3806946fd4f300409f465d96b0d8638cb0a"
     },
     {
       "path": "platform/backend/tests/IoTPlatform.WebApi.Tests/PlatformConfigurationApiTests.cs",
@@ -2422,7 +2434,7 @@
     },
     {
       "path": "platform/frontend/apps/console/src/pages/AlarmsPage.tsx",
-      "sha256": "89559ef04006a5ec8deeed70ed0791ba2032a9220caea3264f2e42d12ede9264"
+      "sha256": "0faf35b2f2a9ce4329c91d8a756102ff0e8c19928fa106fbd0862c6b1736bc3b"
     },
     {
       "path": "platform/frontend/apps/console/src/pages/AssetsPage.tsx",
@@ -2434,11 +2446,11 @@
     },
     {
       "path": "platform/frontend/apps/console/src/pages/CommandsPage.tsx",
-      "sha256": "b430949c6f91b87e50fb1737a3d2264a33f93088d94c3802b0a7110f30c780d6"
+      "sha256": "ef4b3c1e2ef5faff4cd846c0dbc434a05a20f3a41a5b730ecd9fd1066183d525"
     },
     {
       "path": "platform/frontend/apps/console/src/pages/DeviceImportsPage.tsx",
-      "sha256": "d879041ecba8cee7bb0d326e5e72049bb15d2e24673e3ff165cdf1c4ec574759"
+      "sha256": "1b8ec7ab7378453a5e9f55ceea02d821aa71949cb8e5ba70228760c7bba0bc85"
     },
     {
       "path": "platform/frontend/apps/console/src/pages/DevicesPage.test.ts",
@@ -2446,7 +2458,7 @@
     },
     {
       "path": "platform/frontend/apps/console/src/pages/DevicesPage.tsx",
-      "sha256": "edb38d89b1c0b22e38e327ba3fa68abe1b67044704ab3f0a2413a0cd3c5d2493"
+      "sha256": "074ac9f426a49b1a34f7b3ed78c69b5128e3054de6284babbbc1c139269e0327"
     },
     {
       "path": "platform/frontend/apps/console/src/pages/DiagnosticsPage.test.ts",
@@ -2546,11 +2558,11 @@
     },
     {
       "path": "platform/frontend/apps/console/src/pages/data-control-filters.test.ts",
-      "sha256": "3f82d8bc82bfc462ce38c5527cf43a669ebbbec5f7f7be03d5707df3df2061f8"
+      "sha256": "e578ab7deca6c445842502857699a817880a50a181f25c4dcff6ebfaae5c50f4"
     },
     {
       "path": "platform/frontend/apps/console/src/pages/data-control-filters.ts",
-      "sha256": "220e6e24087395366262b70c03903d1062d12eb8c384b2d015c405cb20af561c"
+      "sha256": "1922d7a232428c5e8f907c4bdf5abc3b3117d0ed333d251cf75e47dbc6b14b6f"
     },
     {
       "path": "platform/frontend/apps/console/src/pages/device-import-file.test.ts",

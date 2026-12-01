@@ -98,6 +98,23 @@ public sealed class PostgreSqlLatestDeviceStateStore(PostgreSqlOptions options) 
         return values;
     }
 
+    public async ValueTask<IReadOnlySet<Guid>> GetReportedDevicesAsync(Guid tenantId, IReadOnlySet<Guid> deviceIds, CancellationToken ct)
+    {
+        await using var connection = new NpgsqlConnection(options.ConnectionString);
+        await connection.OpenAsync(ct);
+        await using var command = new NpgsqlCommand("""
+            SELECT DISTINCT device_id FROM device_latest_values
+            WHERE tenant_id=$1 AND device_id=ANY($2) AND source<>$3
+            """, connection) { CommandTimeout = options.CommandTimeoutSeconds };
+        command.Parameters.AddWithValue(tenantId);
+        command.Parameters.AddWithValue(deviceIds.ToArray());
+        command.Parameters.AddWithValue((short)DeviceMessageSource.Calculation);
+        await using var reader = await command.ExecuteReaderAsync(ct);
+        var ids = new HashSet<Guid>();
+        while (await reader.ReadAsync(ct)) ids.Add(reader.GetGuid(0));
+        return ids;
+    }
+
     private static void AddLatestParameters(NpgsqlCommand command, LatestPointValue value)
     {
         command.Parameters.AddWithValue(value.TenantId);

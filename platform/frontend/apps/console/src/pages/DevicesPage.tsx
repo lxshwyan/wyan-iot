@@ -526,7 +526,14 @@ function DeviceDetails({ device, parentName, onUpdated, onControl }: { device: D
       {!range.valid ? <Notice tone="warning">请选择有效的开始与结束时间。</Notice> : <LoadingTable loading={history.loading} error={history.error} onRetry={history.reload}><TelemetryTrend rows={history.data ?? []} points={[...pointsById.values()]} pointId={pointFilter} /><DataTable rows={history.data ?? []} columns={historyColumns} empty="当前时间范围内暂无历史数据" /></LoadingTable>}
     </> : null}
     {tab === 'events' ? <LoadingTable loading={events.loading} error={events.error} onRetry={events.reload}><DataTable rows={events.data ?? []} columns={eventColumns} empty="最近 24 小时暂无设备事件" /></LoadingTable> : null}
-    {tab === 'commands' ? <LoadingTable loading={commands.loading} error={commands.error} onRetry={commands.reload}><DataTable rows={commands.data ?? []} columns={commandColumns} empty="该设备暂无控制记录" /></LoadingTable> : null}
+    {tab === 'commands' ? <>
+      <div className="table-toolbar"><span>最近 200 条控制记录</span>
+        {platform.can('devices.read', 'command') ? <a href={`#/commands?deviceId=${encodeURIComponent(id)}`}>检索此设备的完整历史</a> : null}
+      </div>
+      <LoadingTable loading={commands.loading} error={commands.error} onRetry={commands.reload}>
+        <DataTable rows={commands.data ?? []} columns={commandColumns} empty="该设备暂无控制记录" />
+      </LoadingTable>
+    </> : null}
     {tab === 'model' ? <LoadingTable loading={detail.loading} error={detail.error} onRetry={detail.reload}>
       <div className="profile-model-stack">
         <ModelSection title="属性" icon={<Gauge />} rows={propertyRows} empty="产品模型未定义属性" />

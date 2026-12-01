@@ -225,8 +225,9 @@ internal sealed class DeviceImportService(IPlatformDocumentStore store, IDeviceS
         }
     }
 
-    public static object PublicRow(DeviceImportItem row) => new
+    public static object PublicRow(DeviceImportItem row, bool? hasReported = null) => new
     {
+        hasReported,
         row.RowNumber,
         row.Input,
         row.Status,
@@ -237,7 +238,7 @@ internal sealed class DeviceImportService(IPlatformDocumentStore store, IDeviceS
         credentialAvailable = !string.IsNullOrEmpty(row.ProtectedCredential) && !row.CredentialExported,
         row.Attempt
     };
-    public static object PublicBatch(PlatformDocument row)
+    public static object PublicBatch(PlatformDocument row, IReadOnlySet<Guid>? visible = null, IReadOnlySet<Guid>? reported = null)
     {
         var data = row.Read<DeviceImportBatch>();
         return new
@@ -251,7 +252,7 @@ internal sealed class DeviceImportService(IPlatformDocumentStore store, IDeviceS
             data.PrepareAccess,
             data.Summary,
             data.CreatedAt,
-            rows = data.Rows.Select(PublicRow)
+            rows = data.Rows.Select(item => PublicRow(item, visible?.Contains(item.DeviceId) == true && reported is not null ? reported.Contains(item.DeviceId) : null))
         };
     }
 

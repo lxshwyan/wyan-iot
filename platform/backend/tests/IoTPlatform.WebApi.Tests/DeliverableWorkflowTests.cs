@@ -6,6 +6,8 @@ using System.Text.Json;
 using IoTPlatform.BuildingBlocks.Application;
 using IoTPlatform.Modules.Integrations;
 using IoTPlatform.Modules.Rules;
+using IoTPlatform.Modules.Telemetry;
+using IoTPlatform.BuildingBlocks.Contracts.Telemetry;
 using IoTPlatform.WebApi;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -250,6 +252,18 @@ public sealed class DeliverableWorkflowTests
         var imports = scope.ServiceProvider.GetRequiredService<DeviceImportService>(); await imports.ProcessDueAsync(default);
         var device = Assert.Single(await devices.ListAsync(tenant)); Assert.Equal(IoTPlatform.Modules.Devices.DeviceLifecycleStatus.Active, device.LifecycleStatus);
         var details = await client.GetFromJsonAsync<JsonElement>($"/api/v1/fleet/imports/{id}?tenantId={tenant}");
+        var reportingUrl = $"/api/v1/fleet/imports/{id}?tenantId={tenant}&includeReporting=true";
+        var waiting = (await client.GetFromJsonAsync<JsonElement>(reportingUrl)).GetProperty("rows");
+        Assert.False(waiting[0].GetProperty("hasReported").GetBoolean());
+        Assert.Equal(JsonValueKind.Null, waiting[1].GetProperty("hasReported").ValueKind);
+        var states = scope.ServiceProvider.GetRequiredService<ILatestDeviceStateStore>();
+        var now = DateTimeOffset.UtcNow;
+        var point = new LatestPointValue(tenant, device.Id, "derived", JsonSerializer.SerializeToElement(20),
+            now, now, null, TelemetryQuality.Good, DeviceMessageSource.Calculation, "calculated");
+        await states.ApplyAsync(point);
+        Assert.False((await client.GetFromJsonAsync<JsonElement>(reportingUrl)).GetProperty("rows")[0].GetProperty("hasReported").GetBoolean());
+        await states.ApplyAsync(point with { PointId = "temperature", Source = DeviceMessageSource.Device, MessageId = "reported" });
+        Assert.True((await client.GetFromJsonAsync<JsonElement>(reportingUrl)).GetProperty("rows")[0].GetProperty("hasReported").GetBoolean());
         Assert.DoesNotContain("protectedCredential", details.GetRawText()); Assert.True(details.GetProperty("rows")[0].GetProperty("credentialAvailable").GetBoolean());
         response = await client.PostAsync($"/api/v1/fleet/imports/{id}/credentials?tenantId={tenant}", null); response.EnsureSuccessStatusCode();
         Assert.Equal("no-store", response.Headers.CacheControl?.ToString()); var credentials = await response.Content.ReadFromJsonAsync<JsonElement>();

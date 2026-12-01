@@ -108,6 +108,7 @@ if (string.Equals(persistenceProvider, "InMemory", StringComparison.Ordinal))
     builder.Services.AddSingleton<IDeviceShadowStore, InMemoryDeviceShadowStore>();
     builder.Services.AddSingleton<ITelemetryTimeSeriesStore, InMemoryTelemetryTimeSeriesStore>();
     builder.Services.AddSingleton<IDeviceEventStore, InMemoryDeviceEventStore>();
+    builder.Services.AddSingleton<ICommandHistoryStore, InMemoryCommandHistoryStore>();
     builder.Services.AddSingleton<ICommandStore, InMemoryCommandStore>();
     builder.Services.AddSingleton<IBatchCommandStore, InMemoryBatchCommandStore>();
     builder.Services.AddSingleton<IRuleStore, InMemoryRuleStore>();

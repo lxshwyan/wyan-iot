@@ -27,7 +27,18 @@ import {
   formatValue,
   type TableColumn,
 } from '../components/ProductUI';
-import { filterCommandRecords } from './data-control-filters';
+import { resolveTimeRange, type TimeRangePreset } from './data-control-filters';
+import { SearchableSelect } from '../components/SearchableSelect';
+
+interface HistoryPage {
+  items: DataRow[];
+  total: number;
+  running: number;
+  succeeded: number;
+  failed: number;
+}
+const commandStates = { Accepted: '已受理', Dispatching: '发送中', Sent: '已发送', DeviceAcknowledged: '设备已确认', Verifying: '核验中', Succeeded: '成功', Failed: '失败', Rejected: '拒绝', TimedOut: '超时', Expired: '已过期', Cancelled: '已取消' };
+const batchStates = { Running: '执行中', Cancelling: '取消中', Completed: '已完成', CompletedWithFailures: '部分失败' };
 
 type CommandTab = 'commands' | 'batches';
 const terminalStatuses = new Set(['Succeeded', 'Rejected', 'Failed', 'TimedOut', 'Expired', 'Cancelled', 'Completed', 'CompletedWithFailures']);
@@ -35,12 +46,6 @@ const terminalStatuses = new Set(['Succeeded', 'Rejected', 'Failed', 'TimedOut',
 export function CommandsPage() {
   const platform = usePlatform();
   const tenantId = platform.tenantId;
-  const commands = useApiQuery<DataRow[]>(
-    (signal) => platform.api.request(`/api/v1/commands/?tenantId=${encodeURIComponent(tenantId)}&limit=300`, { signal }),
-    [platform.api, tenantId], Boolean(tenantId));
-  const batches = useApiQuery<DataRow[]>(
-    (signal) => platform.api.request(`/api/v1/command-batches/?tenantId=${encodeURIComponent(tenantId)}&limit=100`, { signal }),
-    [platform.api, tenantId], Boolean(tenantId));
   const devices = useApiQuery<DataRow[]>(async (signal) => {
     return platform.api.requestAll<DataRow>(`/api/v1/devices/?tenantId=${encodeURIComponent(tenantId)}&limit=500`, { signal });
   }, [platform.api, tenantId], Boolean(tenantId));
@@ -54,15 +59,38 @@ export function CommandsPage() {
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('status') ?? '');
   const [recordProfileId, setRecordProfileId] = useState('');
-  const [recordTimeWindow, setRecordTimeWindow] = useState('24h');
+  const [recordTimeWindow, setRecordTimeWindow] = useState<TimeRangePreset | ''>(() => new URLSearchParams(window.location.hash.split('?')[1] ?? '').has('deviceId') ? '' : '24h');
   const [filterAnchor, setFilterAnchor] = useState(() => Date.now());
+  const [recordDeviceId, setRecordDeviceId] = useState(() => new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('deviceId') ?? '');
+  const [page, setPage] = useState(1);
+  const [pageSize, setPageSize] = useState(20);
+  const [customFrom, setCustomFrom] = useState('');
+  const [customTo, setCustomTo] = useState('');
+  const range = recordTimeWindow ? resolveTimeRange(recordTimeWindow, filterAnchor, customFrom, customTo) : null;
+  const query = new URLSearchParams({ tenantId, page: String(page), pageSize: String(pageSize), batches: String(tab === 'batches') });
+  if (range?.from) query.set('from', range.from);
+  if (range?.to) query.set('to', range.to);
+  if (recordDeviceId) query.set('deviceId', recordDeviceId);
+  if (recordProfileId) query.set('profileId', recordProfileId);
+  if (statusFilter) query.set('status', statusFilter);
+  if (search.trim()) query.set('search', search.trim());
+  const historyUrl = `/api/v1/commands/history?${query}`;
+  const history = useApiQuery<HistoryPage>(signal => platform.api.request(historyUrl, { signal }),
+    [platform.api, historyUrl], Boolean(tenantId) && range?.valid !== false);
   const [submitOpen, setSubmitOpen] = useState(false);
-  const [selected, setSelected] = useState<DataRow | null>(null);
+  const [detailPath, setDetailPath] = useState('');
+  const detail = useApiQuery<DataRow>(signal => platform.api.request(`/api/v1/${detailPath}?tenantId=${encodeURIComponent(tenantId)}`, { signal }),
+    [platform.api, tenantId, detailPath], Boolean(tenantId && detailPath));
+  const selected = detail.data;
   useEffect(() => {
-    const controller = new AbortController(); const load = () => { const id = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('commandId');
-      if (id) void platform.api.request<DataRow>(`/api/v1/commands/${encodeURIComponent(id)}?tenantId=${tenantId}`, { signal: controller.signal }).then(value => { if (!controller.signal.aborted) setSelected(value); }).catch(reason => { if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : '执行记录加载失败'); }); };
-    load(); window.addEventListener('hashchange', load); return () => { controller.abort(); window.removeEventListener('hashchange', load); };
-  }, [platform.api, tenantId]);
+    const sync = () => {
+      const id = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('commandId');
+      setDetailPath(id ? `commands/${encodeURIComponent(id)}` : '');
+    };
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, [tenantId]);
   const [selectedDeviceIds, setSelectedDeviceIds] = useState<string[]>([]);
   const [productProfileId, setProductProfileId] = useState('');
   const [commandType, setCommandType] = useState('');
@@ -73,9 +101,7 @@ export function CommandsPage() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const running = (commands.data ?? []).filter((row) => !terminalStatuses.has(String(row.status))).length;
-  const succeeded = (commands.data ?? []).filter((row) => row.status === 'Succeeded').length;
-  const failed = (commands.data ?? []).filter((row) => ['Rejected', 'Failed', 'TimedOut', 'Expired'].includes(String(row.status))).length;
+  const { running = 0, succeeded = 0, failed = 0 } = history.data ?? {};
   const profilesById = useMemo(() => new Map((profiles.data ?? []).map((profile) => [String(profile.id), profile])), [profiles.data]);
   const devicesById = useMemo(() => new Map((devices.data ?? []).map((device) => [String(device.id), device])), [devices.data]);
   const deviceNames = useMemo(() => new Map((devices.data ?? []).map((device) => [String(device.id), String(device.name)])), [devices.data]);
@@ -88,16 +114,23 @@ export function CommandsPage() {
   const selectedFunction = availableCommands.find((item) => item.functionId === commandType) ?? null;
   const eligibleDevices = useMemo(() => activeDevices.filter((device) => String(device.productProfileId) === productProfileId), [activeDevices, productProfileId]);
   const selectedOfflineCount = selectedDeviceIds.filter((id) => devicesById.get(id)?.connectivity !== 'Online').length;
-  const recordFilters = useMemo(() => ({ search, status: statusFilter, productProfileId: recordProfileId, deviceId: '', timeWindow: recordTimeWindow }), [recordProfileId, recordTimeWindow, search, statusFilter]);
-  const commandRows = useMemo(() => filterCommandRecords(commands.data ?? [], devicesById, recordFilters, filterAnchor), [commands.data, devicesById, filterAnchor, recordFilters]);
-  const batchRows = useMemo(() => filterCommandRecords(batches.data ?? [], devicesById, recordFilters, filterAnchor), [batches.data, devicesById, filterAnchor, recordFilters]);
   const highRisk = isHighRiskFunction(selectedFunction);
-
   useEffect(() => {
-    if (running === 0) return;
-    const timer = window.setInterval(() => { commands.reload(); batches.reload(); }, 2_000);
+    if (history.data && page > 1) {
+      const lastPage = Math.max(1, Math.ceil(history.data.total / pageSize));
+      if (page > lastPage) setPage(lastPage);
+    }
+  }, [history.data, page, pageSize]);
+
+  const detailRunning = Boolean(selected && !terminalStatuses.has(String(selected.status)));
+  useEffect(() => {
+    if (!running && !detailRunning) return;
+    const timer = window.setInterval(() => {
+      if (running) history.reload();
+      if (detailRunning) detail.reload();
+    }, 2_000);
     return () => window.clearInterval(timer);
-  }, [running, commands.reload, batches.reload]);
+  }, [running, detailRunning, history.reload, detail.reload]);
 
   const commandColumns: readonly TableColumn[] = [
     { key: 'commandType', label: '功能', width: '16%' }, { key: 'deviceId', label: '设备', width: '21%', render: (row) => deviceNames.get(String(row.deviceId)) ?? formatValue(row.deviceId) },
@@ -135,9 +168,12 @@ export function CommandsPage() {
           : { tenantId, deviceId: selectedDeviceIds[0], commandType: selectedFunction.functionId, parameters, expiresAt }),
       });
       setSubmitOpen(false);
-      setSelected(result);
+      setFilterAnchor(Date.now());
+      setDetailPath(`${batch ? 'command-batches' : 'commands'}/${result.id}`);
+      setPage(1);
+      setStatusFilter('');
       setTab(batch ? 'batches' : 'commands');
-      commands.reload(); batches.reload();
+      history.reload();
     } catch (reason) { setError(reason instanceof Error ? reason.message : '功能调用提交失败'); }
     finally { setSubmitting(false); }
   }
@@ -146,10 +182,10 @@ export function CommandsPage() {
     if (!selected) return;
     setSubmitting(true); setError(null);
     try {
-      const batch = 'total' in selected;
+      const batch = detailPath.startsWith('command-batches/');
       const path = batch ? 'command-batches' : 'commands';
-      const updated = await platform.api.request<DataRow>(`/api/v1/${path}/${encodeURIComponent(String(selected.id))}/cancel?tenantId=${encodeURIComponent(tenantId)}`, { method: 'POST' });
-      setSelected(updated); commands.reload(); batches.reload();
+      await platform.api.request<DataRow>(`/api/v1/${path}/${encodeURIComponent(String(selected.id))}/cancel?tenantId=${encodeURIComponent(tenantId)}`, { method: 'POST' });
+      detail.reload(); history.reload();
     } catch (reason) { setError(reason instanceof Error ? reason.message : '取消失败'); }
     finally { setSubmitting(false); }
   }
@@ -180,30 +216,39 @@ export function CommandsPage() {
 
   function changeRecordProfile(id: string) {
     setRecordProfileId(id);
+    setRecordDeviceId('');
+    setPage(1);
   }
 
   function refreshRecords() {
     setFilterAnchor(Date.now());
-    commands.reload(); batches.reload();
+    history.reload();
   }
 
   return (
     <>
       <PageHeader title="设备控制" description="单台或批量调用物模型功能，并跟踪设备执行回执" actions={<><Button variant="secondary" onClick={refreshRecords}><RefreshCw />刷新</Button><Button onClick={openSubmit} disabled={!eligibleProfiles.length || !platform.can('commands.execute', 'command')}><Send />新建控制任务</Button></>} />
       <section className="summary-grid summary-grid--four">
-        <MetricCard label="调用总数" value={commands.data?.length ?? '加载中'} note="最近 300 条" />
+        <MetricCard label={tab === 'commands' ? '调用总数' : '批次总数'} value={history.data?.total ?? '—'} note="当前筛选范围" />
         <MetricCard label="执行中" value={running} tone={running > 0 ? 'info' : 'neutral'} />
         <MetricCard label="成功" value={succeeded} tone="healthy" />
         <MetricCard label="失败" value={failed} tone={failed > 0 ? 'danger' : 'neutral'} />
       </section>
-      <div className="section-tabs"><button data-active={tab === 'commands'} onClick={() => setTab('commands')}>调用记录</button><button data-active={tab === 'batches'} onClick={() => setTab('batches')}>批量任务</button></div>
-      <TableToolbar search={search} onSearch={setSearch} placeholder="搜索功能、设备、结果或关联 ID" actions={<>
-        <select className="table-filter" aria-label="按执行状态筛选" value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)}><option value="">全部执行状态</option><option value="Accepted">已受理</option><option value="Dispatching">发送中</option><option value="Running">执行中</option><option value="Succeeded">成功</option><option value="Failed">失败</option><option value="Rejected">拒绝</option><option value="TimedOut">超时</option><option value="Cancelled">已取消</option><option value="Completed">已完成</option><option value="CompletedWithFailures">部分失败</option></select>
+      <div className="section-tabs"><button data-active={tab === 'commands'} onClick={() => { setTab('commands'); setPage(1); setStatusFilter(''); }}>调用记录</button><button data-active={tab === 'batches'} onClick={() => { setTab('batches'); setPage(1); setStatusFilter(''); }}>批量任务</button></div>
+      <TableToolbar search={search} onSearch={value => { setSearch(value); setPage(1); }} placeholder="搜索功能、设备、结果或关联 ID" actions={<>
+        <select className="table-filter" aria-label="按执行状态筛选" value={statusFilter} onChange={event => { setStatusFilter(event.target.value); setPage(1); }}><option value="">全部执行状态</option>{Object.entries(tab === 'commands' ? commandStates : batchStates).map(([code, label]) => <option key={code} value={code}>{label}</option>)}</select>
         <select className="table-filter" aria-label="按产品模型筛选" value={recordProfileId} onChange={(event) => changeRecordProfile(event.target.value)}><option value="">全部产品模型</option>{profiles.data?.map((profile) => <option key={String(profile.id)} value={String(profile.id)}>{String(profile.name)} · V{String(profile.version)}</option>)}</select>
-        <select className="table-filter" aria-label="按创建时间筛选" value={recordTimeWindow} onChange={(event) => { setRecordTimeWindow(event.target.value); setFilterAnchor(Date.now()); }}><option value="24h">最近 24 小时</option><option value="7d">最近 7 天</option><option value="30d">最近 30 天</option><option value="">全部时间</option></select>
+        <SearchableSelect label="按设备筛选" value={recordDeviceId} onChange={value => { setRecordDeviceId(value); setPage(1); }} options={[{ value: '', label: '全部设备' }, ...(devices.data ?? []).filter(device => !recordProfileId || device.productProfileId === recordProfileId).map(device => ({ value: String(device.id), label: `${device.name} · ${device.externalId}` }))]} placeholder="全部设备" />
+        <select className="table-filter" aria-label="按创建时间筛选" value={recordTimeWindow} onChange={(event) => { setRecordTimeWindow(event.target.value as TimeRangePreset | ''); setPage(1); setFilterAnchor(Date.now()); }}><option value="24h">最近 24 小时</option><option value="7d">最近 7 天</option><option value="30d">最近 30 天</option><option value="">全部时间</option><option value="custom">自定义时间</option></select>
+        {recordTimeWindow === 'custom' ? <><FormField label="开始时间"><input type="datetime-local" value={customFrom} onChange={e => { setCustomFrom(e.target.value); setPage(1); }} /></FormField><FormField label="结束时间"><input type="datetime-local" value={customTo} onChange={e => { setCustomTo(e.target.value); setPage(1); }} /></FormField></> : null}
       </>} />
-      {tab === 'commands' ? <LoadingTable loading={commands.loading} error={commands.error} onRetry={commands.reload}><DataTable rows={commandRows} columns={commandColumns} onRowClick={setSelected} empty="暂无功能调用记录" /></LoadingTable> : null}
-      {tab === 'batches' ? <LoadingTable loading={batches.loading} error={batches.error} onRetry={batches.reload}><DataTable rows={batchRows} columns={batchColumns} onRowClick={setSelected} empty="暂无批量任务" /></LoadingTable> : null}
+      {range?.valid === false ? <Notice>请选择开始和结束时间，结束时间须晚于开始时间。</Notice> :
+        <LoadingTable loading={history.loading && !history.data} error={history.error} onRetry={history.reload}>
+          <DataTable rows={history.data?.items ?? []} columns={tab === 'commands' ? commandColumns : batchColumns}
+            pagination={{ page, pageSize, total: history.data?.total ?? 0, onChange: (next, size) => { setPage(next); setPageSize(size); } }}
+            onRowClick={row => { setError(null); setDetailPath(`${tab === 'commands' ? 'commands' : 'command-batches'}/${row.id}`); }}
+            empty={tab === 'commands' ? '当前条件下没有调用记录' : '当前条件下没有批量任务'} />
+        </LoadingTable>}
 
       {!profiles.loading && !eligibleProfiles.length ? <Notice tone="warning">当前没有同时具备活动设备和控制功能的已发布产品。</Notice> : null}
       <Modal open={submitOpen} title="下发设备控制" description="先选择产品模型和功能，再按分组、状态或设备标识圈定目标。" onClose={() => setSubmitOpen(false)} wide footer={<><Button variant="secondary" onClick={() => setSubmitOpen(false)}>取消</Button><Button onClick={() => void submit()} disabled={submitting || selectedDeviceIds.length === 0 || !selectedFunction || (highRisk && !confirmed)}><Play />{submitting ? '提交中' : `提交控制（${selectedDeviceIds.length}）`}</Button></>}>
@@ -221,7 +266,9 @@ export function CommandsPage() {
         {error ? <Notice tone="danger">{error}</Notice> : null}
       </Modal>
 
-      <Modal open={Boolean(selected)} title={selected && 'total' in selected ? '批量任务详情' : '功能调用详情'} description={selected ? String(selected.id) : ''} onClose={() => setSelected(null)} wide footer={selected && !terminalStatuses.has(String(selected.status)) ? <ConfirmAction title="取消控制任务" description="平台会停止尚未发送的调用；已经到达设备的操作可能仍会执行。" confirmation={`确认取消任务 ${String(selected.id)}？`} confirmLabel="确认取消" pendingLabel="取消中…" disabled={submitting} onConfirm={cancel}><Ban />取消任务</ConfirmAction> : undefined}>
+      <Modal open={Boolean(detailPath)} title={detailPath.startsWith('command-batches/') ? '批量任务详情' : '功能调用详情'} description={selected ? String(selected.id) : ''} onClose={() => setDetailPath('')} wide footer={selected && !terminalStatuses.has(String(selected.status)) ? <ConfirmAction title="取消控制任务" description="平台会停止尚未发送的调用；已经到达设备的操作可能仍会执行。" confirmation={`确认取消任务 ${String(selected.id)}？`} confirmLabel="确认取消" pendingLabel="取消中…" disabled={submitting} onConfirm={cancel}><Ban />取消任务</ConfirmAction> : undefined}>
+        {detail.error ? <Notice tone="danger">{detail.error}</Notice> : null}
+        {detail.loading && !selected ? <p>正在加载执行记录…</p> : null}
         {selected ? <CommandDetails row={selected} deviceNames={deviceNames} /> : null}
         {error ? <Notice tone="danger">{error}</Notice> : null}
       </Modal>

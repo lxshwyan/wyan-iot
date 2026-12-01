@@ -49,5 +49,14 @@ public sealed record AlarmResponse(
     DateTimeOffset? AcknowledgedAt,
     string? AcknowledgedBy,
     DateTimeOffset? RecoveredAt,
-    DateTimeOffset? ClosedAt, Guid? SceneId = null);
+    DateTimeOffset? ClosedAt, Guid? SceneId = null)
+{
+    public bool IncidentVisible { get; init; }
+    public bool WorkOrderVisible { get; init; }
+    public string? IncidentStatus { get; init; }
+    public int? CurrentStage { get; init; }
+    public DateTimeOffset? NextEscalationAt { get; init; }
+    public Guid? WorkOrderId { get; init; }
+    public string? WorkOrderNumber { get; init; }
+}
 public sealed record AcknowledgeAlarmRequest(string? Comment);

@@ -14,6 +14,23 @@ public sealed class InMemoryOperationsStore : IOperationsStore
     private readonly Dictionary<Guid, WorkOrder> _workOrders = [];
     private readonly Dictionary<Guid, WorkOrderActivity> _activities = [];
 
+    public ValueTask<IReadOnlyDictionary<Guid, AlarmProcessingLink>> GetAlarmLinksAsync(Guid tenantId, IReadOnlySet<Guid> alarmIds, CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
+        lock (_lock)
+        {
+            var incidents = _incidents.Values.Where(i => i.TenantId == tenantId && alarmIds.Contains(i.AlarmId)).ToDictionary(i => i.AlarmId);
+            var orders = _workOrders.Values.Where(w => w.TenantId == tenantId && alarmIds.Contains(w.AlarmId)).ToDictionary(w => w.AlarmId);
+            var links = alarmIds.ToDictionary(id => id, id =>
+            {
+                var incident = incidents.GetValueOrDefault(id);
+                var order = orders.GetValueOrDefault(id);
+                return new AlarmProcessingLink(incident?.Id, incident?.Status, incident?.CurrentStage, incident?.NextEscalationAt, order?.Id, order?.Number);
+            });
+            return ValueTask.FromResult<IReadOnlyDictionary<Guid, AlarmProcessingLink>>(links);
+        }
+    }
+
     public ValueTask AddResponderGroupAsync(ResponderGroup group, CancellationToken cancellationToken = default)
     {
         cancellationToken.ThrowIfCancellationRequested();

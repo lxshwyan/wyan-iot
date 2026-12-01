@@ -16,6 +16,27 @@ public sealed class PostgreSqlOperationsStore(PostgreSqlOptions options) : IOper
     private const string WorkOrderColumns = "id,tenant_id,alarm_id,incident_id,number,title,description,priority,status,assigned_to,created_by,created_at,updated_at,accepted_at,started_at,verification_requested_at,closed_at,resolution,revision";
     private const string ActivityColumns = "id,tenant_id,work_order_id,action,actor,comment,status,created_at";
 
+    public async ValueTask<IReadOnlyDictionary<Guid, AlarmProcessingLink>> GetAlarmLinksAsync(Guid tenantId, IReadOnlySet<Guid> alarmIds, CancellationToken ct)
+    {
+        await using var connection = await OpenAsync(ct);
+        await using var command = new NpgsqlCommand("""
+            SELECT a.id, i.id, i.status, i.current_stage, i.next_escalation_at, w.id, w.number
+            FROM unnest($2::uuid[]) a(id)
+            LEFT JOIN operations_alarm_incidents i ON i.tenant_id=$1 AND i.alarm_id=a.id
+            LEFT JOIN operations_work_orders w ON w.tenant_id=$1 AND w.alarm_id=a.id
+            """, connection) { CommandTimeout = options.CommandTimeoutSeconds };
+        command.Parameters.AddWithValue(tenantId);
+        command.Parameters.AddWithValue(alarmIds.ToArray());
+        await using var reader = await command.ExecuteReaderAsync(ct);
+        var links = new Dictionary<Guid, AlarmProcessingLink>();
+        while (await reader.ReadAsync(ct))
+            links.Add(reader.GetGuid(0), new(reader.IsDBNull(1) ? null : reader.GetGuid(1),
+                reader.IsDBNull(2) ? null : (IncidentStatus)reader.GetInt16(2), reader.IsDBNull(3) ? null : reader.GetInt32(3),
+                reader.IsDBNull(4) ? null : reader.GetFieldValue<DateTimeOffset>(4),
+                reader.IsDBNull(5) ? null : reader.GetGuid(5), reader.IsDBNull(6) ? null : reader.GetString(6)));
+        return links;
+    }
+
     public async ValueTask AddResponderGroupAsync(ResponderGroup group, CancellationToken cancellationToken = default)
     {
         await using var connection = await OpenAsync(cancellationToken);

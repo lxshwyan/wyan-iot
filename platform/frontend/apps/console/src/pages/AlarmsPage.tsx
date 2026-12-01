@@ -11,14 +11,6 @@ import { defaultWorkOrderDraft, workOrderActionHint } from './operations-ui';
 
 type Tab = 'alarms' | 'workOrders';
 
-interface IncidentRow extends DataRow {
-  alarmId: string;
-  status: string;
-  currentStage: number;
-  nextEscalationAt?: string | null;
-  workOrderId?: string | null;
-}
-
 interface WorkOrderRow extends DataRow {
   id: string;
   alarmId: string;
@@ -48,15 +40,20 @@ const workOrderSearchKeys = ['number', 'title', 'description', 'priority', 'stat
 export function AlarmsPage() {
   const platform = usePlatform();
   const tenantId = platform.tenantId;
+  const includeOperations = platform.can('operations.read', 'alarm-incident') || platform.can('operations.read', 'work-order');
   const [tab, setTab] = useState<Tab>('alarms');
   const [status, setStatus] = useState('');
   const [search, setSearch] = useState('');
-  const [selectedAlarm, setSelectedAlarm] = useState<DataRow | null>(null);
+  const [selectedAlarmId, setSelectedAlarmId] = useState<string | null>(null);
   useEffect(() => {
-    const controller = new AbortController(); const load = () => { const id = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('alarmId');
-      if (id) void platform.api.request<DataRow>(`/api/v1/alarms/${encodeURIComponent(id)}?tenantId=${tenantId}`, { signal: controller.signal }).then(value => { if (!controller.signal.aborted) setSelectedAlarm(value); }).catch(reason => { if (!controller.signal.aborted) setError(reason instanceof Error ? reason.message : '告警加载失败'); }); };
-    load(); window.addEventListener('hashchange', load); return () => { controller.abort(); window.removeEventListener('hashchange', load); };
-  }, [platform.api, tenantId]);
+    const sync = () => setSelectedAlarmId(new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('alarmId'));
+    sync();
+    window.addEventListener('hashchange', sync);
+    return () => window.removeEventListener('hashchange', sync);
+  }, [tenantId]);
+  const alarmDetail = useApiQuery<DataRow>(
+    signal => platform.api.request(`/api/v1/alarms/${selectedAlarmId}?tenantId=${encodeURIComponent(tenantId)}&includeOperations=${includeOperations}`, { signal }),
+    [platform.api, tenantId, selectedAlarmId, includeOperations], Boolean(tenantId && selectedAlarmId));
   const [selectedWorkOrder, setSelectedWorkOrder] = useState<WorkOrderRow | null>(null);
   const [workOrderSource, setWorkOrderSource] = useState<DataRow | null>(null);
   const [workOrderDraft, setWorkOrderDraft] = useState(defaultWorkOrderDraft());
@@ -65,11 +62,8 @@ export function AlarmsPage() {
   const [error, setError] = useState<string | null>(null);
 
   const alarms = useApiQuery<DataRow[]>(
-    (signal) => platform.api.requestAll(`/api/v1/alarms/query?tenantId=${encodeURIComponent(tenantId)}${status && tab === 'alarms' ? `&status=${encodeURIComponent(status)}` : ''}`, { signal }),
-    [platform.api, tenantId, status, tab], Boolean(tenantId));
-  const incidents = useApiQuery<IncidentRow[]>(
-    (signal) => platform.api.request(`/api/v1/incident-operations/incidents?tenantId=${encodeURIComponent(tenantId)}&limit=500`, { signal }),
-    [platform.api, tenantId], Boolean(tenantId));
+    (signal) => platform.api.requestAll(`/api/v1/alarms/query?includeOperations=${includeOperations}&tenantId=${encodeURIComponent(tenantId)}${status && tab === 'alarms' ? `&status=${encodeURIComponent(status)}` : ''}`, { signal }),
+    [platform.api, tenantId, status, tab, includeOperations], Boolean(tenantId));
   const workOrders = useApiQuery<WorkOrderRow[]>(
     (signal) => platform.api.request(`/api/v1/incident-operations/work-orders?tenantId=${encodeURIComponent(tenantId)}&limit=500${status && tab === 'workOrders' ? `&status=${encodeURIComponent(status)}` : ''}`, { signal }),
     [platform.api, tenantId, status, tab], Boolean(tenantId));
@@ -83,22 +77,10 @@ export function AlarmsPage() {
     (signal) => platform.api.request(`/api/v1/incident-operations/work-orders/${encodeURIComponent(selectedWorkOrder?.id ?? '')}/activities?tenantId=${encodeURIComponent(tenantId)}`, { signal }),
     [platform.api, tenantId, selectedWorkOrder?.id], Boolean(tenantId && selectedWorkOrder?.id));
 
-  const incidentByAlarm = useMemo(() => new Map((incidents.data ?? []).map((item) => [item.alarmId, item])), [incidents.data]);
-  const workOrderByAlarm = useMemo(() => new Map((workOrders.data ?? []).map((item) => [item.alarmId, item])), [workOrders.data]);
   const identityBySubject = useMemo(() => new Map((identities.data ?? []).map((item) => [item.subjectId, item.displayName])), [identities.data]);
   const activeMembers = useMemo(() => (members.data ?? []).filter((item) => item.active), [members.data]);
-  const alarmRows = useMemo(() => (alarms.data ?? []).map((alarm) => {
-    const incident = incidentByAlarm.get(String(alarm.id));
-    const workOrder = workOrderByAlarm.get(String(alarm.id));
-    return {
-      ...alarm,
-      incidentStatus: incident?.status ?? '未匹配策略',
-      currentStage: incident?.currentStage ?? null,
-      nextEscalationAt: incident?.nextEscalationAt ?? null,
-      workOrderId: workOrder?.id ?? incident?.workOrderId ?? null,
-      workOrderNumber: workOrder?.number ?? null,
-    };
-  }), [alarms.data, incidentByAlarm, workOrderByAlarm]);
+  const alarmRows = alarms.data ?? [];
+  const selectedAlarm = alarmDetail.data;
   const source: DataRow[] = tab === 'alarms' ? alarmRows : workOrders.data ?? [];
   const rows = useFilteredRows<DataRow>(source, search, tab === 'alarms' ? alarmSearchKeys : workOrderSearchKeys);
   const allAlarms = alarms.data ?? [];
@@ -112,7 +94,7 @@ export function AlarmsPage() {
     { key: 'alarmType', label: '告警类型', width: '16%', render: row => row.sceneId ? '场景告警' : String(row.alarmType) },
     { key: 'severity', label: '级别', width: '8%', render: (row) => <StatusText status={row.severity} /> },
     { key: 'status', label: '告警状态', width: '10%', render: (row) => <AlarmStatus status={row.status} /> },
-    { key: 'incidentStatus', label: '响应状态', width: '11%', render: (row) => <StatusText status={row.incidentStatus} /> },
+    { key: 'incidentStatus', label: '响应状态', width: '11%', render: (row) => <StatusText status={row.incidentStatus ?? (row.incidentVisible ? '未匹配策略' : '不可查看')} /> },
     { key: 'message', label: '内容', width: '25%' },
     { key: 'workOrderNumber', label: '关联工单', width: '12%' },
     { key: 'lastOccurredAt', label: '最近发生', width: '16%', render: (row) => formatDate(row.lastOccurredAt) },
@@ -127,12 +109,12 @@ export function AlarmsPage() {
   ];
 
   function reloadAll() {
-    alarms.reload(); incidents.reload(); workOrders.reload();
+    alarms.reload(); workOrders.reload();
   }
 
   async function resolveSceneAlarm() {
     if (!selectedAlarm) return; setSubmitting(true); setError(null);
-    try { const updated = await platform.api.request<DataRow>(`/api/v1/alarms/${selectedAlarm.id}/resolve-scene?tenantId=${tenantId}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ comment }) }); setSelectedAlarm(updated); setComment(''); alarms.reload(); incidents.reload(); }
+    try { await platform.api.request<DataRow>(`/api/v1/alarms/${selectedAlarm.id}/resolve-scene?tenantId=${tenantId}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ comment }) }); alarmDetail.reload(); setComment(''); alarms.reload(); }
     catch (reason) { setError(reason instanceof Error ? reason.message : '恢复核验失败'); throw reason; } finally { setSubmitting(false); }
   }
 
@@ -140,16 +122,16 @@ export function AlarmsPage() {
     if (!selectedAlarm) return;
     setSubmitting(true); setError(null);
     try {
-      const updated = await platform.api.request<DataRow>(`/api/v1/alarms/${encodeURIComponent(String(selectedAlarm.id))}/acknowledge?tenantId=${encodeURIComponent(tenantId)}`, {
+      await platform.api.request<DataRow>(`/api/v1/alarms/${encodeURIComponent(String(selectedAlarm.id))}/acknowledge?tenantId=${encodeURIComponent(tenantId)}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ comment: comment.trim() || null }),
       });
-      setSelectedAlarm(updated); setComment(''); reloadAll();
+      alarmDetail.reload(); setComment(''); reloadAll();
     } catch (reason) { setError(reason instanceof Error ? reason.message : '告警确认失败'); }
     finally { setSubmitting(false); }
   }
 
   function openCreateWorkOrder(alarm: DataRow) {
-    setSelectedAlarm(null);
+    setSelectedAlarmId(null);
     setWorkOrderSource(alarm);
     setWorkOrderDraft(defaultWorkOrderDraft(alarm));
     setError(null);
@@ -175,7 +157,7 @@ export function AlarmsPage() {
       const updated = await platform.api.request<WorkOrderRow>(`/api/v1/incident-operations/work-orders/${encodeURIComponent(selectedWorkOrder.id)}/transition`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tenantId, action, comment: comment.trim() || null }),
       });
-      setSelectedWorkOrder(updated); setComment(''); workOrders.reload(); alarms.reload(); incidents.reload(); activities.reload();
+      setSelectedWorkOrder(updated); setComment(''); workOrders.reload(); alarms.reload(); activities.reload();
     } catch (reason) { setError(reason instanceof Error ? reason.message : '工单操作失败'); }
     finally { setSubmitting(false); }
   }
@@ -192,8 +174,18 @@ export function AlarmsPage() {
     finally { setSubmitting(false); }
   }
 
-  const selectedIncident = selectedAlarm ? incidentByAlarm.get(String(selectedAlarm.id)) : undefined;
-  const selectedAlarmWorkOrder = selectedAlarm ? workOrderByAlarm.get(String(selectedAlarm.id)) : undefined;
+  async function openLinkedOrder(id: string) {
+    setError(null);
+    setSubmitting(true);
+    try {
+      const order = await platform.api.request<WorkOrderRow>(`/api/v1/incident-operations/work-orders/${encodeURIComponent(id)}?tenantId=${encodeURIComponent(tenantId)}`);
+      setSelectedAlarmId(null);
+      setComment('');
+      setSelectedWorkOrder(order);
+    } catch (reason) { setError(reason instanceof Error ? reason.message : '工单加载失败'); }
+    finally { setSubmitting(false); }
+  }
+
   const workOrderHint = selectedWorkOrder ? workOrderActionHint(selectedWorkOrder.status) : '';
 
   return <>
@@ -201,10 +193,12 @@ export function AlarmsPage() {
     <section className="summary-grid summary-grid--four"><MetricCard label="活动告警" value={active} tone={active ? 'warning' : 'healthy'} /><MetricCard label="严重未恢复" value={critical} tone={critical ? 'danger' : 'healthy'} /><MetricCard label="处理中工单" value={openOrders} tone={openOrders ? 'info' : 'healthy'} /><MetricCard label="等待复核" value={pendingVerification} tone={pendingVerification ? 'warning' : 'healthy'} /></section>
     <div className="section-tabs section-tabs--spaced"><button data-active={tab === 'alarms'} onClick={() => { setTab('alarms'); setStatus(''); setSearch(''); }}>告警事件</button><button data-active={tab === 'workOrders'} onClick={() => { setTab('workOrders'); setStatus(''); setSearch(''); }}>处置工单</button></div>
     <TableToolbar search={search} onSearch={setSearch} placeholder={tab === 'alarms' ? '搜索告警、设备、内容或关联 ID' : '搜索工单、负责人或处理状态'} actions={<select className="table-filter" aria-label={tab === 'alarms' ? '筛选告警状态' : '筛选工单状态'} value={status} onChange={(event) => setStatus(event.target.value)}>{tab === 'alarms' ? <><option value="">全部告警状态</option><option value="Active">活动</option><option value="Acknowledged">已确认</option><option value="Recovered">已恢复</option><option value="Closed">已关闭</option></> : <><option value="">全部工单状态</option><option value="Open">待受理</option><option value="Accepted">已受理</option><option value="InProgress">处理中</option><option value="PendingVerification">待复核</option><option value="Closed">已关闭</option><option value="Cancelled">已取消</option></>}</select>} />
-    <LoadingTable loading={tab === 'alarms' ? alarms.loading || incidents.loading : workOrders.loading} error={tab === 'alarms' ? alarms.error ?? incidents.error : workOrders.error}><DataTable rows={rows} columns={tab === 'alarms' ? alarmColumns : workOrderColumns} onRowClick={(row) => { setError(null); setComment(''); if (tab === 'alarms') setSelectedAlarm(row); else setSelectedWorkOrder(row as WorkOrderRow); }} empty={tab === 'alarms' ? '暂无告警' : '暂无处置工单'} /></LoadingTable>
+    <LoadingTable loading={tab === 'alarms' ? alarms.loading : workOrders.loading} error={tab === 'alarms' ? alarms.error : workOrders.error}><DataTable rows={rows} columns={tab === 'alarms' ? alarmColumns : workOrderColumns} onRowClick={(row) => { setError(null); setComment(''); if (tab === 'alarms') setSelectedAlarmId(String(row.id)); else setSelectedWorkOrder(row as WorkOrderRow); }} empty={tab === 'alarms' ? '暂无告警' : '暂无处置工单'} /></LoadingTable>
 
-    <Modal open={Boolean(selectedAlarm)} title={selectedAlarm?.sceneId ? '场景告警' : String(selectedAlarm?.alarmType ?? '')} description={String(selectedAlarm?.message ?? '')} onClose={() => setSelectedAlarm(null)} wide footer={<>{selectedAlarm?.status === 'Active' ? <Button onClick={() => void acknowledge()} disabled={submitting || !platform.can('alarms.manage', 'alarm')}><CheckCheck />确认告警</Button> : null}{selectedAlarm?.sceneId && ['Active', 'Acknowledged'].includes(String(selectedAlarm.status)) ? <ConfirmAction title="核验场景告警恢复" description="平台会检查当前触发条件；手动或已停用场景依据填写的核验说明记录恢复。" confirmLabel="核验并恢复" onConfirm={resolveSceneAlarm}><Button variant="secondary" disabled={submitting || comment.trim().length < 3 || !platform.can('alarms.manage', 'alarm')}>核验恢复</Button></ConfirmAction> : null}{selectedAlarm?.status === 'Recovered' && !selectedAlarmWorkOrder ? <ConfirmAction title="关闭已恢复告警" description="设备、历史与告警记录会保留。" confirmLabel="关闭告警" onConfirm={async () => { const updated = await platform.api.request<DataRow>(`/api/v1/alarms/${selectedAlarm.id}/close?tenantId=${tenantId}`, { method: 'POST' }); setSelectedAlarm(updated); alarms.reload(); incidents.reload(); }}><Button variant="secondary" disabled={!platform.can('alarms.manage', 'alarm')}>关闭告警</Button></ConfirmAction> : null}{selectedAlarm && !selectedAlarmWorkOrder && selectedAlarm.status !== 'Closed' ? <Button variant="secondary" disabled={!platform.can('operations.handle', 'work-order')} onClick={() => openCreateWorkOrder(selectedAlarm)}><ClipboardPlus />创建工单</Button> : null}</>}>
-      {selectedAlarm ? <div className="detail-stack"><dl className="definition-grid"><div><dt>告警状态</dt><dd><AlarmStatus status={selectedAlarm.status} /></dd></div><div><dt>响应状态</dt><dd><StatusText status={selectedIncident?.status ?? '未匹配策略'} /></dd></div><div><dt>告警级别</dt><dd><StatusText status={selectedAlarm.severity} /></dd></div><div><dt>当前升级阶段</dt><dd>{selectedIncident ? `第 ${selectedIncident.currentStage} 级` : '未启用升级策略'}</dd></div><div><dt>下次升级</dt><dd>{formatDate(selectedIncident?.nextEscalationAt)}</dd></div><div><dt>关联工单</dt><dd>{formatValue(selectedAlarmWorkOrder?.number)}</dd></div><div><dt>首次发生</dt><dd>{formatDate(selectedAlarm.firstOccurredAt)}</dd></div><div><dt>最近发生</dt><dd>{formatDate(selectedAlarm.lastOccurredAt)}</dd></div><div><dt>设备 ID</dt><dd className="mono-value">{formatValue(selectedAlarm.deviceId)}</dd></div><div><dt>关联 ID</dt><dd className="mono-value">{formatValue(selectedAlarm.correlationId)}</dd></div></dl>{(selectedAlarm.status === 'Active' || selectedAlarm.sceneId && selectedAlarm.status === 'Acknowledged') ? <FormField label={selectedAlarm.sceneId ? '处置或恢复核验说明' : '确认说明'} wide hint="记录当前判断或下一步处置，确认后停止继续升级。"><textarea rows={3} value={comment} onChange={(event) => setComment(event.target.value)} /></FormField> : null}<Notice>{selectedAlarm.status === 'Recovered' ? '设备指标已经恢复。关联工单提交处理结果并复核后，系统会同时关闭工单和告警。' : '关闭动作不用于掩盖活动告警；平台会等待设备恢复，再通过工单复核完成闭环。'}</Notice></div> : null}
+    <Modal open={Boolean(selectedAlarmId)} title={selectedAlarm?.sceneId ? '场景告警' : String(selectedAlarm?.alarmType ?? '告警详情')} description={String(selectedAlarm?.message ?? '')} onClose={() => setSelectedAlarmId(null)} wide footer={<>{selectedAlarm?.status === 'Active' ? <Button onClick={() => void acknowledge()} disabled={submitting || !platform.can('alarms.manage', 'alarm')}><CheckCheck />确认告警</Button> : null}{selectedAlarm?.sceneId && ['Active', 'Acknowledged'].includes(String(selectedAlarm.status)) ? <ConfirmAction title="核验场景告警恢复" description="平台会检查当前触发条件；手动或已停用场景依据填写的核验说明记录恢复。" confirmLabel="核验并恢复" onConfirm={resolveSceneAlarm}><Button variant="secondary" disabled={submitting || comment.trim().length < 3 || !platform.can('alarms.manage', 'alarm')}>核验恢复</Button></ConfirmAction> : null}{selectedAlarm?.status === 'Recovered' && selectedAlarm.workOrderVisible === true && !selectedAlarm.workOrderId ? <ConfirmAction title="关闭已恢复告警" description="设备、历史与告警记录会保留。" confirmLabel="关闭告警" onConfirm={async () => { await platform.api.request<DataRow>(`/api/v1/alarms/${selectedAlarm.id}/close?tenantId=${tenantId}`, { method: 'POST' }); alarmDetail.reload(); alarms.reload(); }}><Button variant="secondary" disabled={!platform.can('alarms.manage', 'alarm')}>关闭告警</Button></ConfirmAction> : null}{selectedAlarm && selectedAlarm.workOrderVisible === true && !selectedAlarm.workOrderId && selectedAlarm.status !== 'Closed' ? <Button variant="secondary" disabled={!platform.can('operations.handle', 'work-order')} onClick={() => openCreateWorkOrder(selectedAlarm)}><ClipboardPlus />创建工单</Button> : null}</>}>
+      {alarmDetail.error ? <Notice tone="danger">{alarmDetail.error}</Notice> : null}
+      {alarmDetail.loading && !selectedAlarm ? <p>正在加载告警…</p> : null}
+      {selectedAlarm ? <div className="detail-stack"><dl className="definition-grid"><div><dt>告警状态</dt><dd><AlarmStatus status={selectedAlarm.status} /></dd></div><div><dt>响应状态</dt><dd><StatusText status={selectedAlarm.incidentStatus ?? (selectedAlarm.incidentVisible ? '未匹配策略' : '不可查看')} /></dd></div><div><dt>告警级别</dt><dd><StatusText status={selectedAlarm.severity} /></dd></div><div><dt>当前升级阶段</dt><dd>{selectedAlarm.currentStage != null ? `第 ${selectedAlarm.currentStage} 级` : '—'}</dd></div><div><dt>下次升级</dt><dd>{formatDate(selectedAlarm.nextEscalationAt)}</dd></div><div><dt>关联工单</dt><dd>{selectedAlarm.workOrderId ? <Button variant="secondary" size="small" disabled={submitting} onClick={() => void openLinkedOrder(String(selectedAlarm.workOrderId))}>{String(selectedAlarm.workOrderNumber)}</Button> : selectedAlarm.workOrderVisible ? '—' : '不可查看'}</dd></div><div><dt>首次发生</dt><dd>{formatDate(selectedAlarm.firstOccurredAt)}</dd></div><div><dt>最近发生</dt><dd>{formatDate(selectedAlarm.lastOccurredAt)}</dd></div><div><dt>设备 ID</dt><dd className="mono-value">{formatValue(selectedAlarm.deviceId)}</dd></div><div><dt>关联 ID</dt><dd className="mono-value">{formatValue(selectedAlarm.correlationId)}</dd></div></dl>{(selectedAlarm.status === 'Active' || selectedAlarm.sceneId && selectedAlarm.status === 'Acknowledged') ? <FormField label={selectedAlarm.sceneId ? '处置或恢复核验说明' : '确认说明'} wide hint="记录当前判断或下一步处置，确认后停止继续升级。"><textarea rows={3} value={comment} onChange={(event) => setComment(event.target.value)} /></FormField> : null}<Notice>{selectedAlarm.status === 'Recovered' ? '设备指标已经恢复。关联工单提交处理结果并复核后，系统会同时关闭工单和告警。' : '关闭动作不用于掩盖活动告警；平台会等待设备恢复，再通过工单复核完成闭环。'}</Notice></div> : null}
       {error ? <Notice tone="danger">{error}</Notice> : null}
     </Modal>
 

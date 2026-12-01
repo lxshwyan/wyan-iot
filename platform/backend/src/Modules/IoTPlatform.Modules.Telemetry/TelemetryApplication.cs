@@ -106,6 +106,7 @@ public interface IMessageDeduplicationStore
 
 public interface ILatestDeviceStateStore
 {
+    ValueTask<IReadOnlySet<Guid>> GetReportedDevicesAsync(Guid tenantId, IReadOnlySet<Guid> deviceIds, CancellationToken ct);
     ValueTask<bool> ApplyAsync(LatestPointValue value, CancellationToken cancellationToken = default);
     ValueTask<IReadOnlyList<LatestPointValue>> GetAsync(Guid tenantId, Guid deviceId, CancellationToken cancellationToken = default);
 }

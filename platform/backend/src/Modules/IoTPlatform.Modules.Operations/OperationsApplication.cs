@@ -18,8 +18,12 @@ public sealed record AlarmOperationalSnapshot(
     AlarmLifecycleState State,
     string? Actor);
 
+public sealed record AlarmProcessingLink(Guid? IncidentId, IncidentStatus? Status, int? Stage, DateTimeOffset? NextEscalationAt,
+    Guid? WorkOrderId, string? WorkOrderNumber);
+
 public interface IOperationsStore
 {
+    ValueTask<IReadOnlyDictionary<Guid, AlarmProcessingLink>> GetAlarmLinksAsync(Guid tenantId, IReadOnlySet<Guid> alarmIds, CancellationToken ct);
     ValueTask AddResponderGroupAsync(ResponderGroup group, CancellationToken cancellationToken = default);
     ValueTask<ResponderGroup?> FindResponderGroupAsync(Guid tenantId, Guid groupId, CancellationToken cancellationToken = default);
     ValueTask<IReadOnlyList<ResponderGroup>> ListResponderGroupsAsync(Guid tenantId, CancellationToken cancellationToken = default);

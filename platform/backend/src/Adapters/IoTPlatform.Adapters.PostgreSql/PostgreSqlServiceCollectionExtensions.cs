@@ -55,6 +55,7 @@ public static class PostgreSqlServiceCollectionExtensions
         services.AddScoped<ITelemetryTimeSeriesStore, PostgreSqlTelemetryTimeSeriesStore>();
         services.AddScoped<IDeviceEventStore, PostgreSqlDeviceEventStore>();
         services.AddScoped<ITelemetryObservationStore, PostgreSqlTelemetryObservationStore>();
+        services.AddScoped<ICommandHistoryStore, PostgreSqlCommandHistoryStore>();
         services.AddScoped<ICommandStore, PostgreSqlCommandStore>();
         services.AddScoped<IBatchCommandStore, PostgreSqlBatchCommandStore>();
         services.AddScoped<ICommandObservationStore, PostgreSqlCommandObservationStore>();

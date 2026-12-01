@@ -1,3 +1,4 @@
+using IoTPlatform.BuildingBlocks.Contracts.Telemetry;
 using System.Collections.Concurrent;
 using System.Globalization;
 using System.Text;
@@ -69,6 +70,15 @@ public sealed class InMemoryLatestDeviceStateStore : ILatestDeviceStateStore
                 .Select(value => value with { Value = value.Value.Clone() })
                 .ToArray());
         }
+    }
+
+    public ValueTask<IReadOnlySet<Guid>> GetReportedDevicesAsync(Guid tenantId, IReadOnlySet<Guid> deviceIds, CancellationToken ct)
+    {
+        ct.ThrowIfCancellationRequested();
+        lock (_lock)
+            return ValueTask.FromResult<IReadOnlySet<Guid>>(_values.Values.Where(value => value.TenantId == tenantId
+                && deviceIds.Contains(value.DeviceId) && value.Source != DeviceMessageSource.Calculation)
+                .Select(value => value.DeviceId).ToHashSet());
     }
 
     private static bool IsNewer(LatestPointValue candidate, LatestPointValue current)

@@ -13,6 +13,7 @@ internal static class CommandEndpoints
     {
         var commands = endpoints.MapGroup("/api/v1/commands").WithTags("Commands");
         commands.MapGet("/", ListAsync).WithName("ListDeviceCommands");
+        commands.MapGet("/history", QueryHistoryAsync).WithName("QueryCommandHistory");
         commands.MapPost("/", SubmitAsync).WithName("SubmitDeviceCommand");
         commands.MapGet("/{id:guid}", GetAsync).WithName("GetDeviceCommand");
         commands.MapPost("/{id:guid}/cancel", CancelAsync).WithName("CancelDeviceCommand");
@@ -23,6 +24,26 @@ internal static class CommandEndpoints
         batches.MapGet("/{id:guid}", GetBatchAsync).WithName("GetBatchCommand");
         batches.MapPost("/{id:guid}/cancel", CancelBatchAsync).WithName("CancelBatchCommand");
         return endpoints;
+    }
+
+    private static async Task<IResult> QueryHistoryAsync(Guid tenantId, bool? batches, Guid? deviceId, Guid? profileId,
+        DateTimeOffset? from, DateTimeOffset? to, string? status, string? search, int? page, int? pageSize,
+        HttpContext context, ICommandHistoryStore history, TenantAccessService access, RequestSecurityService security, CancellationToken ct)
+    {
+        var batch = batches == true;
+        var resource = batch ? "command-batch" : "command";
+        var actor = await security.AuthorizeAsync(context, tenantId, PlatformActions.DevicesRead, resource, cancellationToken: ct);
+        if (deviceId.HasValue)
+            await access.EnsureAuthorizedAsync(actor, tenantId, PlatformActions.DevicesRead, "device", deviceId, ct);
+        var deniedDevices = await access.GetDeniedResourceIdsAsync(actor, tenantId, PlatformActions.DevicesRead, "device", ct);
+        var deniedRecords = await access.GetDeniedResourceIdsAsync(actor, tenantId, PlatformActions.DevicesRead, resource, ct);
+        var pageNumber = page ?? 1;
+        var size = pageSize ?? 20;
+        if (size is < 1 or > 200 || pageNumber < 1 || (long)pageNumber * size > int.MaxValue || from > to)
+            throw new DomainRuleException("command.history_range_invalid", "分页参数或时间范围无效。");
+        var query = new CommandHistoryQuery(tenantId, batch, deviceId, profileId, from, to, status?.Trim() ?? "",
+            search?.Trim() ?? "", deniedDevices, deniedRecords, pageNumber, size);
+        return Results.Ok(await history.QueryAsync(query, ct));
     }
 
     private static async Task<IResult> ListAsync(
