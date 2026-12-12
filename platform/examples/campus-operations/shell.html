@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b1319"><title>临港智造园 · 微言物联设备运维大屏</title><style>/*INLINE_STYLE*/</style></head>
+<body><header class="mast"><div class="identity"><i class="brand-icon" aria-hidden="true"><b></b><b></b><b></b></i><strong>微言物联</strong><i class="brand-rule"></i><span>设备运维中心</span></div>
+<nav aria-label="主导航"><button data-nav="overview" aria-current="page">运行总览</button><button data-nav="devices">设备台账</button><button data-nav="alerts">告警中心</button></nav>
+<div class="mast-end"><span class="sim"><i></i>模拟数据</span><button class="icon-button" id="expand" aria-label="切换全屏" title="切换全屏"></button></div></header>
+<main><div class="headline"><div><div class="site-line"><i></i>临港智造园</div><h1 id="title">园区运行态势</h1></div><div class="timestamp"><span id="day"></span><time id="clock"></time></div></div>
+<div id="stats" class="stats"></div>
+<section id="overview" class="overview"><article class="scene-card"><header class="card-head"><div class="panel-title"><i></i><h2 id="scene-title">园区数字孪生</h2></div><div class="scene-modes" aria-label="空间视图"><button data-view="campus" aria-pressed="true">园区</button><button data-view="floor" aria-pressed="false">楼层</button></div></header>
+<div id="stage" class="stage" tabindex="0" aria-label="园区模型，可拖动或使用左右方向键旋转"><canvas id="world" aria-hidden="true"></canvas><canvas id="signal-field" aria-hidden="true"></canvas><div id="markers"></div><div class="compass" aria-hidden="true"><b>N</b><i id="needle"></i></div><div id="floor-controls" class="floor-controls" hidden></div><div class="camera-tools"><button id="links" title="显示通信链路" aria-label="显示通信链路" aria-pressed="true"></button><button id="rot" title="旋转视角" aria-label="旋转视角"></button><button id="zoom" title="切换远近视角" aria-label="切换远近视角"></button><button id="home" title="复位视角" aria-label="复位视角"></button></div></div>
+<footer class="scene-foot"><div class="legend"><span><i class="ok"></i>正常</span><span><i class="warn"></i>告警</span><span><i class="off"></i>离线</span></div><span id="scene-help">点击建筑查看楼层</span></footer></article>
+<aside class="rail"><section class="panel"><header class="card-head"><div class="panel-title"><i></i><h2>告警队列</h2></div><button class="text-btn" data-nav="alerts">查看全部 ›</button></header><div id="queue"></div></section>
+<section class="panel priorities"><header class="card-head"><div class="panel-title"><i></i><h2>重点设备</h2></div><button class="text-btn" data-nav="devices">设备台账 ›</button></header><div id="watch"></div></section></aside></section>
+<section id="records" class="records" hidden></section></main>
+<dialog id="detail"><div id="detail-content"></div></dialog><div role="status" id="toast" class="toast"></div>
+<script>/*INLINE_SCRIPT*/</script><!-- THIRD_PARTY_LICENSE --></body></html>

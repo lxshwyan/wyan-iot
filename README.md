@@ -4,6 +4,10 @@
 
 当前为 **0.1.x 预发布版本**。软件链路已有实现；协议对端验证、具体型号实机认证和生产容量分别记录在[兼容性清单](platform/docs/COMPATIBILITY.md)，不能相互替代。
 
+## 先体验园区设备运维大屏
+
+[下载单文件演示](https://raw.githubusercontent.com/lxshwyan/wyan-iot/main/platform/examples/campus-operations/index.html)后保存为 HTML，用浏览器打开即可。打开「重点设备 → 空压机 07」可以查看振动趋势、确认告警、填写处理说明并模拟复测，移动终端支持楼层定位与轨迹回放。数据在浏览器内模拟，刷新后重置，无需启动平台。构建和测试见[演示源码](platform/examples/campus-operations/README.md)。
+
 ## 本地启动
 
 需要 Python 3.10+、Node.js 26、pnpm 11.9.0，以及已启动的 Docker。无需本机安装 .NET；构建脚本可使用官方 .NET 10 SDK 容器。

@@ -1,0 +1,14 @@
+{
+  "name": "wyan-campus-operations-demo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node --test src/mock.test.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.180.0"
+  },
+  "license": "Apache-2.0"
+}

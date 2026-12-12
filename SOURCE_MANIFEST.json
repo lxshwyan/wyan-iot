@@ -18,7 +18,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "265a5cfdb1cec4fcef61ef921a6da4fded64dd3100f647cbdda01c2db5e11665"
+      "sha256": "d2432437d128028f210fd5f1369aca4b697c451cd92ed4c99e1146d6c93a05cb"
     },
     {
       "path": "SECURITY.md",
@@ -26,7 +26,7 @@
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
-      "sha256": "068c8fb49e01efbc362c814dbfd4edc52e96accfc374f650f634e2f7fdf68483"
+      "sha256": "36c62148fca5845393e71f782851e825422115986f8933442cffb86d7f9f3a9e"
     },
     {
       "path": "docs/adr/0001-platform-directory-boundary.md",
@@ -2027,6 +2027,54 @@
     {
       "path": "platform/docs/WORKFLOWS.md",
       "sha256": "54b7e63f6f2c7dbfc198e876833df67d148d148a90b8749f220e6871b56c9572"
+    },
+    {
+      "path": "platform/examples/campus-operations/README.md",
+      "sha256": "2bbfcb116ed789156254d6643e3c6ffb6a102db9f4771ce6bfff7f39a0401c34"
+    },
+    {
+      "path": "platform/examples/campus-operations/build.cjs",
+      "sha256": "ae235fda926ffecdc58df0141272279e14a7353cec821dc5880224a435f16f5e"
+    },
+    {
+      "path": "platform/examples/campus-operations/index.html",
+      "sha256": "3a045b1129541a564960f3bca98d21f2273c9eb4c161157d01bf1a45b73e9e25"
+    },
+    {
+      "path": "platform/examples/campus-operations/package-lock.json",
+      "sha256": "e71af5f3c7ba4ebf46504828a0a4bcca97f00e7425a09f7b4e63d480d6b88aed"
+    },
+    {
+      "path": "platform/examples/campus-operations/package.json",
+      "sha256": "dca5ca08a75fb216ae1a934f8ea5f4e24ebaa47940f228eab911a032489e2873"
+    },
+    {
+      "path": "platform/examples/campus-operations/shell.html",
+      "sha256": "c9dbc7b4c0d2e2a02cb7a0113f72f1629584f83d5b70c035324247c5b6d075ea"
+    },
+    {
+      "path": "platform/examples/campus-operations/src/app.js",
+      "sha256": "1f3d8fc12e67e643745a01990e1cc2e0f44feb52ce72801e2a22d2a6adf96c2d"
+    },
+    {
+      "path": "platform/examples/campus-operations/src/mock.mjs",
+      "sha256": "85ac00523946dd1115073b83376b91d95a88684255ff8627b41d35e7e2e110ac"
+    },
+    {
+      "path": "platform/examples/campus-operations/src/mock.test.mjs",
+      "sha256": "517cb690e84b2a0b72ebdf7e5ab1b7396e241ebac3241871408e5931f6e6c195"
+    },
+    {
+      "path": "platform/examples/campus-operations/src/model.js",
+      "sha256": "fa7028a6677a618fd54fa8d56e23d2344411fd2dffb5e457a9f60f614419ee9a"
+    },
+    {
+      "path": "platform/examples/campus-operations/src/scene.js",
+      "sha256": "ab2a700b6ff1a821c13ac9dc1a85c38e26d1012dfd3a8e8c6ab709557aaed6d3"
+    },
+    {
+      "path": "platform/examples/campus-operations/src/style.css",
+      "sha256": "9215bf23dd0566cb29cd1e5f590d9109e527503c9cbc5030bd243025fc079403"
     },
     {
       "path": "platform/frontend/.dockerignore",

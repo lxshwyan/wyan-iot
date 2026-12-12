@@ -4,6 +4,8 @@
 
 精确包名、已解析版本、声明、原始 NuGet 元数据和许可证文本见[机器可读清单](platform/licenses/inventory.json)。该清单包含前端工作区、后端完整解决方案及构建/测试依赖，不是生产镜像的软件物料清单。npm 平台专用的可选包只列出当前系统实际安装的版本；换系统或正式分发二进制时，需重新生成对应目标的清单。
 
+独立[园区运维演示](platform/examples/campus-operations/README.md)使用 Three.js 0.180.0（MIT），离线 HTML 内嵌 Three.js 及其许可原文。esbuild 0.28.2（MIT）用于构建。示例的依赖以其目录内的 npm 锁文件为准。
+
 ## 需要区分的条款
 
 | 组件 | 核对结果与分发边界 |
