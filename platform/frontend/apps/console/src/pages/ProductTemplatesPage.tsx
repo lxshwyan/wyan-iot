@@ -1,8 +1,10 @@
 import { useMemo, useState } from 'react';
-import { ArrowLeft, CopyPlus, Plus, SquarePen, Trash2 } from 'lucide-react';
+import { ArrowLeft, CopyPlus, Download, Plus, SquarePen, Trash2 } from 'lucide-react';
 import { Button } from '@iot-platform/ui';
 import { usePlatform, type DataRow } from '../app/PlatformContext';
 import { useApiQuery } from '../app/useApiQuery';
+import { downloadJson } from '../components/export-data';
+import { createSchemaDefaults } from '../components/SchemaForm';
 import { ProfileDefinitionEditor } from '../components/ProfileDefinitionEditor';
 import {
   ConfirmAction,
@@ -68,6 +70,29 @@ export function ProductTemplatesPage() {
     setEditor({ templateId: undefined, revision: undefined, name: '', category: '通用设备', description: '', definition: JSON.stringify(blankDefinition(), null, 2) });
     setSelected(null);
     setError(null);
+  }
+
+  async function downloadSimulatorDevices() {
+    setSubmitting(true);
+    setError(null);
+    try {
+      const detail = await platform.api.request<DataRow>(`/api/v1/products/templates/modbus-tcp-environment-controller?tenantId=${encodeURIComponent(tenantId)}`);
+      const transport = createSchemaDefaults(detail.transportConfigSchema);
+      const device = createSchemaDefaults(detail.deviceConfigSchema);
+      const rows = [1, 2].map(unitId => ({
+        name: `联调环境控制器 ${unitId}`,
+        externalId: `modbus-env-${String(unitId).padStart(3, '0')}`,
+        kind: 'Device',
+        connectionMode: 'DriverManaged',
+        transportConfig: { ...transport, host: 'modbus-simulator', port: 1502 },
+        deviceConfig: { ...device, unitId },
+      }));
+      downloadJson('Modbus联调设备-01-02', { rows });
+    } catch (reason) {
+      setError(messageOf(reason, '无法下载联调设备，请重试'));
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   async function startEdit(template: DataRow) {
@@ -212,6 +237,11 @@ export function ProductTemplatesPage() {
           <div><dt>功能 / 事件</dt><dd>{formatValue(selected?.functionCount)} / {formatValue(selected?.eventCount)}</dd></div>
         </dl>
         <p className="muted">{formatValue(selected?.description)}</p>
+        {selected?.templateId === 'modbus-tcp-environment-controller' && (
+          <Button variant="secondary" disabled={submitting} onClick={() => void downloadSimulatorDevices()}>
+            <Download />下载联调设备 JSON（1、2 号）
+          </Button>
+        )}
         {error ? <Notice tone="danger">{error}</Notice> : null}
       </div>
     </Modal>

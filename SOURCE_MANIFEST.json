@@ -78,7 +78,7 @@
     },
     {
       "path": "platform/README.md",
-      "sha256": "abbbcd663009d792a64c90b21080aadf7abf6fddebf6177582c2979aefee7907"
+      "sha256": "0d1c8c65df737c7db04b3a35c76d9ba17de65ef3c760d58716ac4fa754e8d69c"
     },
     {
       "path": "platform/backend/.dockerignore",
@@ -2002,7 +2002,7 @@
     },
     {
       "path": "platform/docs/MODBUS-FLEET-SIMULATOR.md",
-      "sha256": "6a37cec619e87565f635ce6cadd556372dd08c5aa30348a77b479f3cff1df227"
+      "sha256": "c3603003df3e2c4433a877912edb962219e449057b5c41503ffadc0f086396f9"
     },
     {
       "path": "platform/docs/OPEN-SOURCE.md",
@@ -2486,7 +2486,7 @@
     },
     {
       "path": "platform/frontend/apps/console/src/pages/GuidePage.tsx",
-      "sha256": "19083dd49752a0fd215bf30bc2b11bac9253157d095df2799bd1426eba66a0d9"
+      "sha256": "2c5d68caeed6badd4a622c3cd6a5ffb1735f480510316abf143ab82faea4b6ed"
     },
     {
       "path": "platform/frontend/apps/console/src/pages/IntegrationsPage.tsx",
@@ -2514,7 +2514,7 @@
     },
     {
       "path": "platform/frontend/apps/console/src/pages/ProductTemplatesPage.tsx",
-      "sha256": "d4836058d6df7612e312764f45035f6278cfd560055b59e4217f5f4245cb4430"
+      "sha256": "a618aa9f77774bb2d367f198ac5617044696308e0d26381490fbb787813ca8c3"
     },
     {
       "path": "platform/frontend/apps/console/src/pages/ProductsPage.tsx",

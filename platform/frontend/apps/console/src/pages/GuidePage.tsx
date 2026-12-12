@@ -26,11 +26,12 @@ const journeys: readonly GuideJourney[] = [
     goal: '把一种真实设备接进平台，并验证上下行',
     accent: 'brand',
     steps: [
-      { route: 'products', label: '创建产品', output: '物模型、接入配置与发布版本', icon: <Boxes /> },
-      { route: 'drivers', label: '选择接入方式', output: 'MQTT、HTTP 或设备驱动', icon: <Cpu /> },
+      { route: 'product-templates', label: '选择接入模板', output: '匹配协议、点表与驱动', icon: <Cpu /> },
+      { route: 'products', label: '发布产品版本', output: '核对物模型和连接参数', icon: <Boxes /> },
       { route: 'devices', label: '注册设备', output: '身份、凭证、连接配置', icon: <RadioTower /> },
       { route: 'diagnostics', label: '联调与预检', output: '报文、转换、耗时、错误', icon: <Network /> },
-      { route: 'devices', label: '验收上下行', output: '实时状态、历史、回执', icon: <Gauge /> },
+      { route: 'telemetry', label: '核对首次上报', output: '上报时间、属性值与质量', icon: <Gauge /> },
+      { route: 'commands', label: '核对下行回执', output: '命令执行结果与设备回读', icon: <TerminalSquare /> },
     ],
   },
   {
@@ -69,7 +70,7 @@ export function GuidePage() {
   const queues = summary.data?.queues as DataRow | undefined;
 
   return <>
-    <PageHeader title="帮助中心" description="按角色查看设备接入、IDC 项目交付与运维闭环" actions={<a className="ui-button ui-button--primary" href="#/products">开始接入设备</a>} />
+    <PageHeader title="帮助中心" description="按角色查看设备接入、IDC 项目交付与运维闭环" actions={<a className="ui-button ui-button--primary" href="#/product-templates">选择接入模板</a>} />
     <LoadingTable loading={summary.loading} error={summary.error} onRetry={summary.reload}>
       <div className="guide-status-grid">
         <MetricCard label="已发布产品模型" value={String(resources?.publishedProducts ?? 0)} note="设备能力定义" tone="neutral" icon={<Boxes />} />
@@ -99,8 +100,8 @@ export function GuidePage() {
 
     <Card className="acceptance-map" title="交付完成的判断标准" description="不是页面能打开，而是四条链路都有真实结果">
       <a href="#/devices"><CheckCircle2 /><span><strong>设备可识别</strong><small>身份、产品、驱动、连接和在线状态明确</small></span></a>
-      <a href="#/devices"><CheckCircle2 /><span><strong>上行可验证</strong><small>实时属性、历史数据、事件和原始来源可追溯</small></span></a>
-      <a href="#/devices"><CheckCircle2 /><span><strong>下行可确认</strong><small>命令受理、设备回执、超时和失败原因完整</small></span></a>
+      <a href="#/telemetry"><CheckCircle2 /><span><strong>上行可验证</strong><small>实时属性、历史数据、事件和原始来源可追溯</small></span></a>
+      <a href="#/commands"><CheckCircle2 /><span><strong>下行可确认</strong><small>命令受理、设备回执、超时和失败原因完整</small></span></a>
       <a href="#/alarms"><CheckCircle2 /><span><strong>异常可闭环</strong><small>告警、通知、工单、恢复验证和审计相互关联</small></span></a>
     </Card>
   </>;
